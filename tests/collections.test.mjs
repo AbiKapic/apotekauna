@@ -53,8 +53,18 @@ test("curated ordering excludes deleted products and respects an empty selection
   assert.deepEqual(collectionProducts(catalog, list), [product])
   assert.deepEqual(collectionProducts(catalog, { ...list, items: [] }), [])
 })
-test("legacy catalogs use existing discounts without inventing sale prices", () => {
-  assert.deepEqual(collectionsFor(catalog).sale.items, [])
-  assert.equal(collectionsFor(catalog).popular.items.length, 1)
-  assert.equal(applyPromotions(catalog).products[0].price, 20)
+test("unconfigured sale starts with six products, skipping drafts and zero prices", () => {
+ const products = Array.from({ length: 8 }, (_, i) => ({ ...product, id: String(i), status: 'published' }))
+ const data = { ...catalog, products: [{ ...product, id: 'draft', status: 'draft' }, { ...product, id: 'free', price: 0 }, ...products] }
+ const result = applyPromotions(data)
+ assert.equal(result.collections.sale.items.length, 6)
+ assert.deepEqual(result.collections.sale.items.map(i => i.productId), ['0', '1', '2', '3', '4', '5'])
+ assert.equal(result.products.find(p => p.id === '0').price, 18)
+ assert.equal(result.products.find(p => p.id === '6').price, 20)
+ assert.deepEqual(applyPromotions(result), result)
+})
+test("saved empty sale stays empty", () => {
+ const data = { ...catalog, collections: { sale: { title: 'Sale', enabled: true, items: [] }, popular: { title: 'Popular', enabled: true, items: [] } } }
+ assert.equal(applyPromotions(data).products[0].price, 20)
+ assert.deepEqual(collectionsFor(data).sale.items, [])
 })

@@ -736,7 +736,7 @@ function CollectionSection({
   const pagination = paginate(
     products,
     full ? Number(params.get("page") || 1) : 1,
-    full ? 12 : 5,
+    full ? 12 : kind === "sale" ? 6 : 5,
   )
   return (
     <section className={wrap + " py-10"}>
@@ -746,7 +746,7 @@ function CollectionSection({
         link={full ? undefined : "Pogledajte sve"}
         to={kind === "sale" ? "/akcija" : "/popularno"}
       />
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+      <div className={kind === "sale" ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5"}>
         {pagination.items.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

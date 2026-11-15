@@ -8,11 +8,13 @@ export function collectionsFor(
         title: "U Akciji",
         enabled: true,
         items: data.products
-          .filter((p) => p.oldPrice && p.oldPrice > p.price)
-          .slice(0, 5)
+          .filter((p) => p.status !== "draft" && p.price > 0)
+          .slice(0, 6)
           .map((p) => ({
             productId: p.id,
-            discount: Math.round((1 - p.price / p.oldPrice!) * 100),
+            discount: p.oldPrice && p.oldPrice > p.price
+              ? Math.max(1, Math.round((1 - p.price / p.oldPrice) * 100))
+              : 10,
           })),
       },
       popular: {
@@ -26,10 +28,12 @@ export function collectionsFor(
   )
 }
 export function applyPromotions(data: Catalog): Catalog {
-  const sale = collectionsFor(data).sale
+  const collections = collectionsFor(data)
+  const sale = collections.sale
   if (!sale.enabled) return data
   return {
     ...data,
+    collections,
     products: data.products.map((product) => {
       const item = sale.items.find((item) => item.productId === product.id)
       if (

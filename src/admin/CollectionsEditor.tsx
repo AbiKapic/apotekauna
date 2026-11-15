@@ -97,7 +97,7 @@ export function CollectionsEditor({
           Prikaži na stranici
         </label>
         <p className="text-xs leading-6 text-[#7b8970]">
-          Prvih pet proizvoda prikazuje se na početnoj stranici. Svi odabrani
+          {kind === "sale" ? "Prvih šest proizvoda prikazuje se na početnoj stranici." : "Prvih pet proizvoda prikazuje se na početnoj stranici."} Svi odabrani
           proizvodi dostupni su na posebnoj stranici.
           {kind === "sale" &&
             " Popust se računa od redovne cijene i primjenjuje u cijeloj prodavnici."}
