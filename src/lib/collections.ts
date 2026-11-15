@@ -10,11 +10,11 @@ export function collectionsFor(
         items: data.products
           .filter((p) => p.status !== "draft" && p.price > 0)
           .slice(0, 6)
-          .map((p) => ({
+          .map((p, index) => ({
             productId: p.id,
             discount: p.oldPrice && p.oldPrice > p.price
               ? Math.max(1, Math.round((1 - p.price / p.oldPrice) * 100))
-              : 10,
+              : [10, 15, 20, 12, 25, 10][index],
           })),
       },
       popular: {

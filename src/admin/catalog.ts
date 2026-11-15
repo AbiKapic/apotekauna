@@ -43,6 +43,7 @@ export type Collection = {
   items: { productId: string; discount: number }[]
 }
 export type Catalog = {
+  articleSeedVersion?: number
   collections?: { sale: Collection; popular: Collection }
   products: Product[]
   categories: Category[]
@@ -81,6 +82,7 @@ export function useCatalog() {
         next_metadata: {
           categories: next.categories,
           advice: next.advice,
+          articleSeedVersion: next.articleSeedVersion,
           hero: next.hero,
           contact: next.contact,
           collections: next.collections,

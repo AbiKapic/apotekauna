@@ -1,3 +1,4 @@
+import { withStarterArticles } from './starter-articles'
 import { supabase } from './supabase'
 import type { Catalog, Product } from '../admin/catalog'
 
@@ -36,7 +37,7 @@ export async function readCatalog(signal?: AbortSignal, admin = false) {
   if (error) throw error
   if (!data?.content || !Array.isArray(data.content.categories) || !Array.isArray(data.content.advice)) throw new Error('Katalog nema ispravnu strukturu.')
   const products = await readProducts(signal, admin)
-  return { content: { ...data.content, products } as Catalog, version: Number(data.version) }
+  return { content: withStarterArticles({ ...data.content, products } as Catalog), version: Number(data.version) }
 }
 
 export async function readStorefrontCatalog(signal: AbortSignal): Promise<Catalog> {

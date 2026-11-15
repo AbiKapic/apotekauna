@@ -482,15 +482,15 @@ function Categories({ full = false }: { full?: boolean }) {
   )
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, compact = false }: { product: Product; compact?: boolean }) {
   const { add } = useContext(Store)
 
   const [added, setAdded] = useState(false)
 
   return (
-    <article className="group overflow-hidden rounded-xl border border-border bg-white">
+    <article className="product-card group h-full min-w-0 overflow-hidden rounded-xl border border-border bg-white">
       <Link to={`/proizvodi/${product.id}`} className="relative block">
-        <div className="h-[235px] overflow-hidden bg-[#f4f5ef]">
+        <div className={`${compact ? "h-[150px]" : "h-[235px]"} overflow-hidden bg-[#f4f5ef]`}>
           <ProductImage
             src={product.image}
             alt={product.name}
@@ -499,31 +499,31 @@ function ProductCard({ product }: { product: Product }) {
         </div>
         {(product.badge ||
           (product.oldPrice && product.oldPrice > product.price)) && (
-          <span className="absolute left-4 top-4 rounded bg-white/95 px-2.5 py-1 text-[10px] font-medium">
+          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-12 place-items-center rounded-full bg-[#294f41] text-xs font-semibold text-white shadow-sm" : "absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 text-[10px] font-medium"}>
             {product.oldPrice && product.oldPrice > product.price
               ? `−${Math.round((1 - product.price / product.oldPrice) * 100)}%`
               : product.badge}
           </span>
         )}
       </Link>
-      <div className="p-5">
+      <div className={compact ? "p-3" : "p-5"}>
         <p className="text-[9px] uppercase tracking-[0.14em] text-[#818978]">
           {product.brand}
         </p>
         <Link
           to={`/proizvodi/${product.id}`}
-          className="mt-2 block text-sm font-medium"
+          className="mt-2 block min-h-10 line-clamp-2 text-sm font-medium"
         >
           {product.name}
         </Link>
-        <p className="mt-1 text-[11px] text-[#93998c]">{product.description}</p>
-        <div className="mt-5 flex items-center justify-between">
+        {!compact && <p className="mt-1 text-[11px] text-[#93998c]">{product.description}</p>}
+        <div className="mt-4 flex items-end justify-between gap-1">
           <div>
-            <span className="text-base font-semibold">
+            <span className="block text-base font-semibold tabular-nums">
               {money(product.price)}
             </span>
             {product.oldPrice && (
-              <span className="ml-2 text-[10px] text-[#959b8e] line-through">
+              <span className="mt-1 block text-[11px] text-[#959b8e] line-through tabular-nums">
                 {money(product.oldPrice)}
               </span>
             )}
@@ -746,9 +746,9 @@ function CollectionSection({
         link={full ? undefined : "Pogledajte sve"}
         to={kind === "sale" ? "/akcija" : "/popularno"}
       />
-      <div className={kind === "sale" ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5"}>
+      <div className={full ? "grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6" : "grid auto-cols-[170px] grid-flow-col gap-4 overflow-x-auto pb-3 sm:auto-cols-[190px] lg:auto-cols-fr"}>
         {pagination.items.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} compact />
         ))}
       </div>
       {!products.length && (

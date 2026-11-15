@@ -203,10 +203,16 @@ function Editor({
       let next = data
 
       if (edit.kind === "produkti") {
-        const price = Number(text("price"))
+        let price = Number(text("price"))
 
-        const oldPrice = text("oldPrice") ? Number(text("oldPrice")) : undefined
+        let oldPrice = text("oldPrice") ? Number(text("oldPrice")) : undefined
 
+        if (text("discount")) {
+          const discount = Number(text("discount"))
+          if (!Number.isFinite(discount) || discount < 1 || discount > 99) throw new Error("Popust mora biti između 1 i 99%.")
+          oldPrice = oldPrice || price
+          price = Math.round(oldPrice * (1 - discount / 100) * 100) / 100
+        }
         if (
           !Number.isFinite(price) ||
           price < 0 ||
@@ -384,6 +390,7 @@ function Editor({
                   />
                 </Field>
               </div>
+              <Field label="Novi popust (%)"><input className={input} name="discount" type="number" min="1" max="99" step="1" placeholder="Npr. 15"/><span className="mt-2 block text-xs text-[#738267]">Računa novu cijenu od stare cijene, ili unesene cijene ako stara nije navedena. Svaki sniženi proizvod automatski dobija kružnu oznaku popusta.</span></Field>
               <Field label="Oznaka na kartici">
                 <input
                   className={input}
