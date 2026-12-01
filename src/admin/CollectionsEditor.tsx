@@ -10,7 +10,7 @@ import {
 } from "lucide-react"
 import type { Catalog, Collection } from "./catalog"
 import { collectionsFor } from "../lib/collections"
-const field = "rounded-lg border border-[#dfe4db] bg-white px-3 py-2 text-sm"
+const field = "rounded-lg border border-border bg-white px-3 py-2 text-sm"
 export function CollectionsEditor({
   data,
   kind,
@@ -70,7 +70,7 @@ export function CollectionsEditor({
     }
   }
   return (
-    <section className="rounded-xl border border-[#dfe5d7] bg-[#fdfefa] p-6">
+    <section className="rounded-xl border border-border bg-background p-6">
       <div className="mb-6 flex items-center gap-3">
         <Icon size={22} />
         <h2 className="text-lg">Uređivanje sekcije</h2>
@@ -96,7 +96,7 @@ export function CollectionsEditor({
           />
           Prikaži na stranici
         </label>
-        <p className="text-xs leading-6 text-[#7b8970]">
+        <p className="text-xs leading-6 text-muted">
           {kind === "sale" ? "Prvih šest proizvoda prikazuje se na početnoj stranici." : "Prvih pet proizvoda prikazuje se na početnoj stranici."} Svi odabrani
           proizvodi dostupni su na posebnoj stranici.
           {kind === "sale" &&
@@ -108,7 +108,7 @@ export function CollectionsEditor({
             return (
               <div
                 key={item.productId}
-                className="flex flex-wrap items-center gap-3 rounded-lg border border-[#e0e5d9] p-3"
+                className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3"
               >
                 <span className="min-w-40 flex-1 text-sm">
                   {product?.name || "Uklonjen proizvod"}
@@ -198,7 +198,7 @@ export function CollectionsEditor({
           {matches.slice(0, 30).map((p) => (
             <button
               key={p.id}
-              className="flex w-full items-center justify-between border-b border-[#e0e5d9] py-3 text-left text-xs"
+              className="flex w-full items-center justify-between border-b border-border py-3 text-left text-xs"
               onClick={() =>
                 setCollection({
                   ...collection,
@@ -224,7 +224,7 @@ export function CollectionsEditor({
         </div>
         <button
           onClick={submit}
-          className="flex items-center gap-2 rounded-lg bg-[#294f41] px-4 py-3 text-xs text-white"
+          className="flex items-center gap-2 rounded-lg bg-brand px-4 py-3 text-xs text-brand-ink"
         >
           <Save size={16} />
           {busy ? "Spremanje…" : "Sačuvaj promjene"}

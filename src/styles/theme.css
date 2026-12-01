@@ -1,7 +1,19 @@
 @theme {
   --font-sans: "DM Sans", sans-serif;
   --font-display: "DM Sans", sans-serif;
-  --color-background: #fcfcf9;
-  --color-foreground: #203e36;
-  --color-border: #e0e5de;
+  /* Sampled from the supplied UNA logo PDF (rendered RGB). */
+  --color-brand: #57c036;
+  --color-brand-hover: #4eaf30;
+  --color-brand-aqua: #5ec9ca;
+  --color-brand-ink: #143c2b;
+  --color-brand-strong: #26751e;
+  --color-brand-secondary: #21787a;
+  --color-brand-soft: #edf9e9;
+  --color-brand-tint: #f5fbf3;
+  --color-brand-aqua-soft: #e9f8f8;
+  --color-background: #fbfdfc;
+  --color-surface: #ffffff;
+  --color-foreground: #173c30;
+  --color-muted: #60736b;
+  --color-border: #d9e8df;
 }

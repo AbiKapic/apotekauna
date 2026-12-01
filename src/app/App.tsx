@@ -82,7 +82,7 @@ const money = (value: number) =>
   `${value.toLocaleString("bs-BA", { minimumFractionDigits: 2 })} KM`
 
 const primary =
-  "inline-flex items-center justify-center gap-3 rounded-lg bg-[#294f41] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#183c30]"
+  "inline-flex items-center justify-center gap-3 rounded-lg bg-brand px-6 py-3.5 text-sm font-medium text-brand-ink transition hover:bg-brand-hover"
 
 const wrap = "mx-auto max-w-[1240px] px-6 lg:px-10"
 
@@ -217,7 +217,7 @@ function Root() {
     <Store.Provider
       value={{ data, error, items, add, change, open: () => setCart(true) }}
     >
-      <div className="bg-[#e7edde] py-2.5 text-center text-[11px] tracking-[0.035em]">
+      <div className="bg-brand-soft py-2.5 text-center text-[11px] tracking-[0.035em]">
         Mala pažnja za vaše zdravlje.{" "}
         <span className="ml-2 font-semibold">
           Besplatna dostava iznad 60 KM.
@@ -244,8 +244,8 @@ function Root() {
                 className={({ isActive }) =>
                   `flex h-full items-center border-b-2 text-[13px] font-medium ${
                     isActive
-                      ? "border-[#294f41] text-[#294f41]"
-                      : "border-transparent text-[#68736b] hover:text-[#294f41]"
+                      ? "border-brand text-brand-strong"
+                      : "border-transparent text-muted hover:text-brand-strong"
                   }`
                 }
               >
@@ -264,7 +264,7 @@ function Root() {
             >
               <ShoppingBag size={20} strokeWidth={1.6} />
               <span>Korpa</span>
-              <span className="grid size-5 place-items-center rounded-full bg-[#e9eee3] text-[10px]">
+              <span className="grid size-5 place-items-center rounded-full bg-brand-soft text-[10px]">
                 {items.reduce((sum, item) => sum + item.quantity, 0)}
               </span>
             </button>
@@ -283,13 +283,13 @@ function Root() {
       <main>
         <Outlet />
       </main>
-      <footer className="border-t border-border bg-[#f2f4ed]">
+      <footer className="border-t border-border bg-brand-tint">
         <div
           className={`${wrap} flex flex-col justify-between gap-8 py-12 md:flex-row`}
         >
           <div>
             <p className="text-lg font-medium">Zdravlje zaslužuje pažnju.</p>
-            <p className="mt-3 max-w-sm text-xs leading-6 text-[#758074]">
+            <p className="mt-3 max-w-sm text-xs leading-6 text-muted">
               Pažljivo odabrana ponuda i stručna podrška za vaše svakodnevno
               zdravlje.
             </p>
@@ -303,7 +303,7 @@ function Root() {
           </div>
         </div>
         <div
-          className={`${wrap} flex justify-between border-t border-border py-5 text-[10px] text-[#798174]`}
+          className={`${wrap} flex justify-between border-t border-border py-5 text-[10px] text-muted`}
         >
           <span>© 2026 Online apoteka</span>
         </div>
@@ -332,7 +332,7 @@ function Root() {
             </div>
             <div className="mt-8 flex-1 overflow-auto">
               {!items.length && (
-                <p className="text-sm text-[#758074]">
+                <p className="text-sm text-muted">
                   Vaša korpa je prazna. Pronađite nešto za sebe.
                 </p>
               )}
@@ -380,7 +380,7 @@ function Root() {
                 )}
               </span>
             </div>
-            <p className="mt-4 text-xs leading-5 text-[#758074]">
+            <p className="mt-4 text-xs leading-5 text-muted">
               Korpa se čuva na ovom uređaju. Online naručivanje bit će dostupno
               nakon povezivanja sistema za narudžbe.
             </p>
@@ -397,7 +397,7 @@ function Loading() {
   return (
     <div
       role="status"
-      className={`${wrap} py-20 text-center text-sm text-[#758074]`}
+      className={`${wrap} py-20 text-center text-sm text-muted`}
     >
       {error || "Učitavamo ponudu…"}
     </div>
@@ -424,7 +424,7 @@ function Heading({
   return (
     <div className="mb-7 flex items-end justify-between gap-5">
       <div>
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-[#7a8770]">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-muted">
           {eyebrow}
         </p>
         <h2 className="text-2xl font-medium leading-snug md:text-[30px]">
@@ -460,17 +460,17 @@ function Categories({ full = false }: { full?: boolean }) {
           <Link
             key={category.id}
             to={`/kategorije/${category.id}`}
-            className="group flex items-center gap-3 rounded-lg border border-[#e2e7dc] bg-[#f6f7f1] px-4 py-5 transition hover:border-[#809575] hover:bg-[#eef2e7]"
+            className="group flex items-center gap-3 rounded-lg border border-border bg-background px-4 py-5 transition hover:border-brand hover:bg-brand-tint"
           >
             <Icon
               size={25}
               strokeWidth={1.35}
-              className="shrink-0 text-[#65805b]"
+              className="shrink-0 text-brand-strong"
             />
             <div>
               <h3 className="text-[12px] font-medium">{category.name}</h3>
               {full && (
-                <p className="mt-2 text-xs text-[#758074]">
+                <p className="mt-2 text-xs text-muted">
                   {category.description}
                 </p>
               )}
@@ -490,7 +490,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
   return (
     <article className="product-card group h-full min-w-0 overflow-hidden rounded-xl border border-border bg-white">
       <Link to={`/proizvodi/${product.id}`} className="relative block">
-        <div className={`${compact ? "h-[150px]" : "h-[235px]"} overflow-hidden bg-[#f4f5ef]`}>
+        <div className={`${compact ? "h-[150px]" : "h-[235px]"} overflow-hidden bg-brand-tint`}>
           <ProductImage
             src={product.image}
             alt={product.name}
@@ -499,7 +499,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
         </div>
         {(product.badge ||
           (product.oldPrice && product.oldPrice > product.price)) && (
-          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-12 place-items-center rounded-full bg-[#294f41] text-xs font-semibold text-white shadow-sm" : "absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 text-[10px] font-medium"}>
+          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-12 place-items-center rounded-full bg-brand text-xs font-semibold text-brand-ink shadow-sm" : "absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 text-[10px] font-medium"}>
             {product.oldPrice && product.oldPrice > product.price
               ? `−${Math.round((1 - product.price / product.oldPrice) * 100)}%`
               : product.badge}
@@ -507,7 +507,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
         )}
       </Link>
       <div className={compact ? "p-3" : "p-5"}>
-        <p className="text-[9px] uppercase tracking-[0.14em] text-[#818978]">
+        <p className="text-[9px] uppercase tracking-[0.14em] text-muted">
           {product.brand}
         </p>
         <Link
@@ -516,14 +516,14 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
         >
           {product.name}
         </Link>
-        {!compact && <p className="mt-1 text-[11px] text-[#93998c]">{product.description}</p>}
+        {!compact && <p className="mt-1 text-[11px] text-muted">{product.description}</p>}
         <div className="mt-4 flex items-end justify-between gap-1">
           <div>
             <span className="block text-base font-semibold tabular-nums">
               {money(product.price)}
             </span>
             {product.oldPrice && (
-              <span className="mt-1 block text-[11px] text-[#959b8e] line-through tabular-nums">
+              <span className="mt-1 block text-[11px] text-muted line-through tabular-nums">
                 {money(product.oldPrice)}
               </span>
             )}
@@ -537,7 +537,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
 
               window.setTimeout(() => setAdded(false), 1600)
             }}
-            className="grid size-9 place-items-center rounded-lg bg-[#edf1e5] text-[#42603c] transition hover:bg-[#dce6ce]"
+            className="grid size-9 place-items-center rounded-lg bg-brand-soft text-brand-ink transition hover:bg-brand-soft"
           >
             {added ? <Check size={18} /> : <Plus size={18} />}
           </button>
@@ -549,13 +549,13 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
 
 function Pharmacist() {
   return (
-    <section className="relative overflow-hidden rounded-xl border border-[#dfe5d7] bg-[#eef2e6] p-8 lg:p-11">
-      <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.13em] text-[#617456]">
+    <section className="relative overflow-hidden rounded-xl border border-border bg-brand-tint p-8 lg:p-11">
+      <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.13em] text-muted">
         <MessageSquare size={15} />
         Stručna podrška
       </div>
       <h2 className="mt-6 text-[29px] font-medium">Pitajte farmaceuta.</h2>
-      <p className="mt-3 max-w-sm text-[13px] leading-6 text-[#73806b]">
+      <p className="mt-3 max-w-sm text-[13px] leading-6 text-muted">
         Pravi savjet čini razliku. Obratite nam se za stručne informacije o
         proizvodima i njihovoj primjeni.
       </p>
@@ -563,7 +563,7 @@ function Pharmacist() {
         Postavite pitanje
         <ArrowUpRight size={16} />
       </Link>
-      <div className="mt-7 flex items-center gap-2 border-t border-[#dce3d3] pt-5 text-[10px] text-[#7d8973]">
+      <div className="mt-7 flex items-center gap-2 border-t border-border pt-5 text-[10px] text-muted">
         <ShieldCheck size={14} />
         Diskretno, pažljivo i bez obaveze.
       </div>
@@ -579,31 +579,31 @@ function Home() {
 
   return (
     <>
-      <section className="bg-[#eef1e7]">
+      <section className="bg-brand-soft">
         <div
           className={`${wrap} grid items-center gap-8 py-12 md:grid-cols-[1.05fr_1fr] md:py-14`}
         >
           <div className="py-4">
-            <p className="mb-6 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-[#697e5b]">
-              <span className="h-px w-6 bg-[#849874]" />
+            <p className="mb-6 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-brand-strong">
+              <span className="h-px w-6 bg-brand-aqua" />
               Za zdraviji svaki dan
             </p>
             <h1 className="max-w-lg text-[42px] font-medium leading-[1.14] tracking-[-0.015em] lg:text-[54px]">
               Vaše zdravlje.
               <br />
-              Naša <span className="text-[#788b62]">svakodnevna</span>
+              Naša <span className="text-brand-strong">svakodnevna</span>
               <br />
-              <span className="text-[#788b62]">briga.</span>
+              <span className="text-brand-strong">briga.</span>
             </h1>
-            <p className="mt-6 max-w-sm text-[13px] leading-6 text-[#76816f]">
+            <p className="mt-6 max-w-sm text-[13px] leading-6 text-muted">
               Provjereni proizvodi, stručni savjeti i pažnja koju zaslužujete.
               Za male izbore koji čine veliku razliku.
             </p>
             <form
               action="/proizvodi"
-              className="mt-7 flex max-w-[405px] items-center gap-3 rounded-lg border border-[#dce2d4] bg-white p-2"
+              className="mt-7 flex max-w-[405px] items-center gap-3 rounded-lg border border-border bg-white p-2"
             >
-              <Search size={17} className="ml-2 text-[#87917f]" />
+              <Search size={17} className="ml-2 text-muted" />
               <input
                 aria-label="Pretražite proizvode"
                 name="q"
@@ -612,11 +612,11 @@ function Home() {
                 placeholder="Šta tražite danas?"
                 className="min-w-0 flex-1 bg-transparent text-xs outline-none"
               />
-              <button className="rounded-md bg-[#294f41] px-4 py-3 text-[11px] text-white">
+              <button className="rounded-md bg-brand px-4 py-3 text-[11px] text-brand-ink">
                 Pretraži
               </button>
             </form>
-            <p className="mt-4 text-[10px] text-[#8b9483]">
+            <p className="mt-4 text-[10px] text-muted">
               Njega, imunitet, vitamini i još mnogo toga.
             </p>
           </div>
@@ -629,14 +629,14 @@ function Home() {
               />
             )}
             <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-lg border border-white/60 bg-white/90 p-4 backdrop-blur">
-              <div className="grid size-10 place-items-center rounded-full bg-[#edf1e5]">
+              <div className="grid size-10 place-items-center rounded-full bg-brand-soft">
                 <Leaf size={20} strokeWidth={1.4} />
               </div>
               <div>
                 <p className="text-xs font-medium">
                   Priroda i nauka. U ravnoteži.
                 </p>
-                <p className="mt-1 text-[10px] text-[#808977]">
+                <p className="mt-1 text-[10px] text-muted">
                   Pažljivo odabrano za vaše potrebe.
                 </p>
               </div>
@@ -672,10 +672,10 @@ function Home() {
                 key={String(title)}
                 className="flex items-center gap-3 sm:justify-center"
               >
-                <Glyph size={23} strokeWidth={1.3} className="text-[#738267]" />
+                <Glyph size={23} strokeWidth={1.3} className="text-muted" />
                 <div>
                   <p className="text-[11px] font-medium">{String(title)}</p>
-                  <p className="mt-1 text-[10px] text-[#8b9285]">
+                  <p className="mt-1 text-[10px] text-muted">
                     {String(subtitle)}
                   </p>
                 </div>
@@ -752,7 +752,7 @@ function CollectionSection({
         ))}
       </div>
       {!products.length && (
-        <p className="text-sm text-[#758074]">Ponuda je uskoro dostupna.</p>
+        <p className="text-sm text-muted">Ponuda je uskoro dostupna.</p>
       )}
       {full && (
         <Pagination
@@ -780,7 +780,7 @@ function ArticleList() {
         ))}
       </div>
       {!data?.advice.length && (
-        <p className="text-sm text-[#758074]">
+        <p className="text-sm text-muted">
           Članci će uskoro biti dostupni.
         </p>
       )}
@@ -809,9 +809,9 @@ function AdviceCard({ advice }: { advice: Advice }) {
         alt={advice.title}
         className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#16392c]/95 to-[#16392c]/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-ink/95 to-brand-ink/20" />
       <div className="relative flex max-w-[360px] flex-col justify-end p-9 text-white">
-        <p className="text-[9px] uppercase tracking-[0.17em] text-[#d2dfc4]">
+        <p className="text-[9px] uppercase tracking-[0.17em] text-brand-soft">
           Zdravstveni kutak · {advice.tag}
         </p>
         <h2 className="mt-5 text-[30px] font-medium leading-[1.2]">
@@ -842,12 +842,12 @@ function Page({
 }) {
   return (
     <div className={`${wrap} min-h-[60vh] py-12`}>
-      <Link to="/" className="text-[11px] text-[#839079]">
+      <Link to="/" className="text-[11px] text-muted">
         Početna / {title}
       </Link>
       <h1 className="mt-5 text-4xl font-medium">{title}</h1>
       {subtitle && (
-        <p className="mt-4 max-w-xl text-sm leading-6 text-[#7d8876]">
+        <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
           {subtitle}
         </p>
       )}
@@ -980,7 +980,7 @@ function ProductsPage() {
           <option value="high">Cijena: viša prvo</option>
         </select>
       </div>
-      <p className="mb-5 text-xs text-[#839079]">{products.length} proizvoda</p>
+      <p className="mb-5 text-xs text-muted">{products.length} proizvoda</p>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {pagination.items.map((product) => (
           <ProductCard key={product.id} product={product} />
@@ -1018,7 +1018,7 @@ function ProductDetail() {
           className="h-[450px] w-full rounded-xl object-cover"
         />
         <div>
-          <p className="text-xs uppercase tracking-widest text-[#7d8876]">
+          <p className="text-xs uppercase tracking-widest text-muted">
             {product.brand}
           </p>
           <p className="mt-5 text-sm leading-7">{product.description}</p>
@@ -1034,7 +1034,7 @@ function ProductDetail() {
             <ShoppingBag size={18} />
             Dodaj u korpu
           </button>
-          <p className="mt-5 text-xs text-[#7d8876]">
+          <p className="mt-5 text-xs text-muted">
             Za informacije o primjeni, obratite se farmaceutu.
           </p>
         </div>
@@ -1072,7 +1072,7 @@ function AdvicePage() {
           <p className="whitespace-pre-line text-sm leading-8">
             {advice.content}
           </p>
-          <p className="mt-8 rounded-lg bg-[#eef2e6] p-5 text-xs leading-6">
+          <p className="mt-8 rounded-lg bg-brand-tint p-5 text-xs leading-6">
             Sadržaj je informativan i ne zamjenjuje savjet ljekara ili
             farmaceuta.
           </p>
@@ -1118,7 +1118,7 @@ function Contact() {
                 <Clock size={19} />
                 {data.contact.hours}
               </p>
-              <p className="mt-8 text-xs leading-6 text-[#839079]">
+              <p className="mt-8 text-xs leading-6 text-muted">
                 Kontakt podaci u demonstraciji su primjeri. Za hitna zdravstvena
                 stanja obratite se hitnoj medicinskoj službi.
               </p>

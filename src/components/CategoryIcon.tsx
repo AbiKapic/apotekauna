@@ -9,5 +9,5 @@ export const categoryIcons = {
 }
 export function CategoryIcon({ icon }: { icon: string }) {
   const Icon = categoryIcons[(icon as keyof typeof categoryIcons)] || Leaf
-  return <Icon size={22} strokeWidth={1.5} className="text-[#7e9466]" />
+  return <Icon size={22} strokeWidth={1.5} className="text-brand-strong" />
 }

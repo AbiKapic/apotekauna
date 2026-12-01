@@ -64,10 +64,10 @@ type Entry = Product | Category | Advice
 type Edit = { kind: Exclude<Section, "posta">; entry?: Entry }
 
 const button =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-[#294f41] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#1c3c30] disabled:opacity-40"
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-xs font-medium text-brand-ink transition hover:bg-brand-hover disabled:opacity-40"
 
 const input =
-  "w-full rounded-lg border border-[#dfe4db] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#789575]"
+  "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand"
 
 const currency = (amount: number) =>
   `${amount.toLocaleString("bs-BA", { minimumFractionDigits: 2 })} KM`
@@ -104,7 +104,7 @@ function Modal({
       onClick={(event) => {
         if (event.target === event.currentTarget) close()
       }}
-      className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-32px)] max-w-[660px] overflow-auto rounded-2xl border border-[#e0e5dc] bg-[#fcfcf9] p-0 text-[#203e36] shadow-2xl backdrop:bg-[#18352b]/35"
+      className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-32px)] max-w-[660px] overflow-auto rounded-2xl border border-border bg-background p-0 text-brand-ink shadow-2xl backdrop:bg-brand-ink/35"
     >
       {children}
     </dialog>
@@ -114,7 +114,7 @@ function Modal({
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-xs font-medium text-[#65715f]">
+      <span className="mb-2 block text-xs font-medium text-muted">
         {label}
       </span>
       {children}
@@ -129,7 +129,7 @@ function Thumbnail({ product }: { product: Product }) {
 
   return failed || !product.image.trim() ? (
     <span
-      className="grid size-12 shrink-0 place-items-center rounded-lg border border-[#e9ecdf] bg-[#f0f2e8] text-[#95a382]"
+      className="grid size-12 shrink-0 place-items-center rounded-lg border border-border bg-brand-tint text-muted"
       aria-label="Fotografija nije dostupna"
     >
       <Image size={19} strokeWidth={1.4} />
@@ -141,7 +141,7 @@ function Thumbnail({ product }: { product: Product }) {
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className="size-12 shrink-0 rounded-lg border border-[#e9ecdf] bg-[#f0f2e8] object-cover"
+      className="size-12 shrink-0 rounded-lg border border-border bg-brand-tint object-cover"
     />
   )
 }
@@ -314,9 +314,9 @@ function Editor({
       label={title}
     >
       <form onSubmit={submit}>
-        <div className="flex items-center justify-between border-b border-[#e0e5dc] px-7 py-5">
+        <div className="flex items-center justify-between border-b border-border px-7 py-5">
           <div>
-            <p className="mb-1 text-[10px] uppercase tracking-[0.14em] text-[#7c8970]">
+            <p className="mb-1 text-[10px] uppercase tracking-[0.14em] text-muted">
               Upravljanje sadržajem
             </p>
             <h2 className="text-xl font-medium">{title}</h2>
@@ -390,7 +390,7 @@ function Editor({
                   />
                 </Field>
               </div>
-              <Field label="Novi popust (%)"><input className={input} name="discount" type="number" min="1" max="99" step="1" placeholder="Npr. 15"/><span className="mt-2 block text-xs text-[#738267]">Računa novu cijenu od stare cijene, ili unesene cijene ako stara nije navedena. Svaki sniženi proizvod automatski dobija kružnu oznaku popusta.</span></Field>
+              <Field label="Novi popust (%)"><input className={input} name="discount" type="number" min="1" max="99" step="1" placeholder="Npr. 15"/><span className="mt-2 block text-xs text-muted">Računa novu cijenu od stare cijene, ili unesene cijene ako stara nije navedena. Svaki sniženi proizvod automatski dobija kružnu oznaku popusta.</span></Field>
               <Field label="Oznaka na kartici">
                 <input
                   className={input}
@@ -424,7 +424,7 @@ function Editor({
                 </select>
               </Field>
               {product?.sourceId && (
-                <div className="rounded-lg border border-[#dfe4db] bg-[#f3f5ec] p-4 text-xs leading-6">
+                <div className="rounded-lg border border-border bg-brand-tint p-4 text-xs leading-6">
                   <p>
                     ID iz programa: {product.sourceId} · Šifra: {product.sku}
                   </p>
@@ -453,7 +453,7 @@ function Editor({
                 />
               </Field>
               <Field label="Ikonica">
-                <span className="mb-3 inline-flex rounded-lg bg-[#eaf0e1] p-3">
+                <span className="mb-3 inline-flex rounded-lg bg-brand-soft p-3">
                   <CategoryIcon icon={categoryIcon} />
                 </span>
                 <select
@@ -528,12 +528,12 @@ function Editor({
                 onChange={(event) => setImage(event.target.value)}
                 placeholder="https://…"
               />
-              <span className="mt-2 block text-[11px] text-[#8a9482]">
+              <span className="mt-2 block text-[11px] text-muted">
                 Koristite URL fotografije iz vašeg sistema za datoteke.
               </span>
               {image.startsWith("https://") && (
                 <img
-                  className="mt-3 h-32 w-full rounded-lg bg-[#edf0e7] object-contain"
+                  className="mt-3 h-32 w-full rounded-lg bg-brand-soft object-contain"
                   src={image}
                   alt="Pregled fotografije"
                 />
@@ -548,18 +548,18 @@ function Editor({
               {error}
             </p>
           )}
-          <div className="flex items-center gap-2 rounded-lg bg-[#eef2e7] p-3 text-[11px] text-[#738267]">
+          <div className="flex items-center gap-2 rounded-lg bg-brand-tint p-3 text-[11px] text-muted">
             <CheckCircle2 size={16} />
             Nacrti ostaju u adminu. Samo objavljeni proizvodi prikazuju se na
             stranici.
           </div>
         </div>
-        <div className="flex justify-end gap-3 border-t border-[#e0e5dc] px-7 py-5">
+        <div className="flex justify-end gap-3 border-t border-border px-7 py-5">
           <button
             type="button"
             disabled={busy}
             onClick={close}
-            className="rounded-lg border border-[#dfe4db] px-5 py-2.5 text-xs"
+            className="rounded-lg border border-border px-5 py-2.5 text-xs"
           >
             Odustani
           </button>
@@ -711,9 +711,9 @@ export function Admin() {
     )
 
   return (
-    <div className="min-h-screen bg-[#f5f6f1] text-[#273e32] md:flex">
+    <div className="min-h-screen bg-background text-brand-ink md:flex">
       <aside
-        className={`flex shrink-0 flex-col border-r border-[#e0e5dc] bg-[#fbfcf8] md:sticky md:top-0 md:h-screen ${
+        className={`flex shrink-0 flex-col border-r border-border bg-background md:sticky md:top-0 md:h-screen ${
           collapsed ? "md:w-[88px]" : "md:w-[242px]"
         }`}
       >
@@ -722,18 +722,18 @@ export function Admin() {
             collapsed ? "justify-center" : ""
           }`}
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#2e5140] text-white">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand text-brand-ink">
             <Leaf size={19} strokeWidth={1.5} />
           </span>
           {!collapsed && (
             <div>
               <p className="text-sm font-semibold">Administracija</p>
-              <p className="mt-1 text-[10px] text-[#89917e]">APOTEKA UNA</p>
+              <p className="mt-1 text-[10px] text-muted">APOTEKA UNA</p>
             </div>
           )}
         </div>
         {!collapsed && (
-          <p className="px-7 pb-3 pt-3 text-[9px] font-medium uppercase tracking-[0.16em] text-[#9aa08f]">
+          <p className="px-7 pb-3 pt-3 text-[9px] font-medium uppercase tracking-[0.16em] text-muted">
             Radni prostor
           </p>
         )}
@@ -746,8 +746,8 @@ export function Admin() {
               className={() =>
                 `flex shrink-0 items-center gap-2 rounded-lg px-2 py-3.5 text-[11px] transition md:gap-3 md:px-4 md:text-xs ${
                   section === item.id
-                    ? "bg-[#e8efdf] font-semibold text-[#3d6035]"
-                    : "text-[#7b8571] hover:bg-[#f0f3ea]"
+                    ? "bg-brand-soft font-semibold text-brand-ink"
+                    : "text-muted hover:bg-brand-tint"
                 }`
               }
             >
@@ -767,12 +767,12 @@ export function Admin() {
         </nav>
         <div className="mt-auto hidden p-4 md:block">
           {!collapsed && (
-            <div className="mb-5 rounded-xl border border-[#e4e8dc] bg-[#f3f5ec] p-4">
+            <div className="mb-5 rounded-xl border border-border bg-brand-tint p-4">
               <span className="grid size-7 place-items-center rounded-lg bg-white">
-                <CircleHelp size={16} className="text-[#879775]" />
+                <CircleHelp size={16} className="text-muted" />
               </span>
               <p className="mt-3 text-xs font-medium">Sve na jednom mjestu.</p>
-              <p className="mt-2 text-[10px] leading-5 text-[#8b9480]">
+              <p className="mt-2 text-[10px] leading-5 text-muted">
                 Vaša ponuda i sadržaj, uvijek pod kontrolom.
               </p>
               <StorefrontLink
@@ -787,7 +787,7 @@ export function Admin() {
           <button
             aria-label="Promijeni širinu navigacije"
             onClick={() => setCollapsed(!collapsed)}
-            className="flex w-full items-center gap-3 border-t border-[#e3e7dc] px-3 pt-5 text-[11px] text-[#8a9380]"
+            className="flex w-full items-center gap-3 border-t border-border px-3 pt-5 text-[11px] text-muted"
           >
             <PanelLeftClose size={17} />
             {!collapsed && "Sažmi navigaciju"}
@@ -795,22 +795,22 @@ export function Admin() {
         </div>
       </aside>
       <div className="min-w-0 flex-1">
-        <header className="flex h-[78px] items-center justify-between gap-4 border-b border-[#e0e5dc] bg-[#fcfdf9] px-6 lg:px-9">
-          <div className="flex items-center gap-2 text-[11px] text-[#98a08e]">
+        <header className="flex h-[78px] items-center justify-between gap-4 border-b border-border bg-background px-6 lg:px-9">
+          <div className="flex items-center gap-2 text-[11px] text-muted">
             <span>Radni prostor</span>
             <ChevronRight size={13} />
-            <span className="text-[#586c4c]">
+            <span className="text-brand-ink">
               {current?.label || "Stranica"}
             </span>
           </div>
           <div className="flex items-center gap-5">
-            <span className="hidden items-center gap-1.5 text-[10px] text-[#889479] sm:flex">
-              <span className="size-1.5 rounded-full bg-[#7b9664]" />
+            <span className="hidden items-center gap-1.5 text-[10px] text-muted sm:flex">
+              <span className="size-1.5 rounded-full bg-brand" />
               {remoteCatalog ? "API povezan" : "Demo prostor"}
             </span>
             <StorefrontLink
               to="/"
-              className="flex items-center gap-2 rounded-lg border border-[#dfe5d6] bg-white px-3 py-2 text-[11px]"
+              className="flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-[11px]"
             >
               Otvori stranicu
               <ArrowUpRight size={14} />
@@ -820,15 +820,15 @@ export function Admin() {
         <main className="mx-auto max-w-[1450px] px-5 py-8 lg:px-9 lg:py-10">
           <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.17em] text-[#89987a]">
+              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.17em] text-muted">
                 Upravljanje{" "}
                 {section === "posta" ? "komunikacijom" : "sadržajem"}
               </p>
               <h1 className="text-[30px] font-medium tracking-[-0.015em]">
                 {current?.label || "Stranica nije pronađena"}
-                <span className="text-[#869977]">.</span>
+                <span className="text-muted">.</span>
               </h1>
-              <p className="mt-2 text-xs text-[#8a9381]">
+              <p className="mt-2 text-xs text-muted">
                 {section === "produkti"
                   ? "Organizujte ponudu. Svaki produkt, na pravom mjestu."
                   : section === "kategorije"
@@ -859,7 +859,7 @@ export function Admin() {
               )}
           </div>
           {!remoteCatalog && (
-            <div className="mb-6 flex items-start gap-2 rounded-lg border border-[#e2e7d7] bg-[#eef2e5] px-4 py-3 text-[10px] leading-5 text-[#7d8a6b]">
+            <div className="mb-6 flex items-start gap-2 rounded-lg border border-border bg-brand-tint px-4 py-3 text-[10px] leading-5 text-muted">
               <ShieldCheck size={15} className="mt-0.5 shrink-0" />
               <span>
                 Demo administracija · Promjene se čuvaju samo u ovom
@@ -871,7 +871,7 @@ export function Admin() {
           {notice && (
             <div
               role="status"
-              className="mb-5 flex items-center justify-between rounded-lg border border-[#cfdcc4] bg-[#eaf2e4] p-3 text-xs"
+              className="mb-5 flex items-center justify-between rounded-lg border border-border bg-brand-soft p-3 text-xs"
             >
               <span className="flex items-center gap-2">
                 <CheckCircle2 size={16} />
@@ -888,7 +888,7 @@ export function Admin() {
           {!data ? (
             <div
               role="status"
-              className="rounded-xl border border-[#e1e6da] bg-white p-12 text-center text-sm text-[#89937c]"
+              className="rounded-xl border border-border bg-white p-12 text-center text-sm text-muted"
             >
               {error || "Učitavamo radni prostor…"}
             </div>
@@ -937,45 +937,45 @@ export function Admin() {
                     ].map((stat) => (
                       <div
                         key={stat.label}
-                        className="rounded-xl border border-[#e1e6da] bg-[#fdfefa] px-5 py-5"
+                        className="rounded-xl border border-border bg-background px-5 py-5"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-[10px] text-[#8b957e]">
+                          <p className="text-[10px] text-muted">
                             {stat.label}
                           </p>
                           <stat.icon
                             size={16}
                             strokeWidth={1.4}
-                            className="text-[#8c9b7c]"
+                            className="text-muted"
                           />
                         </div>
                         <p className="mt-3 text-[28px] font-medium leading-none">
                           {String(stat.value).padStart(2, "0")}
                         </p>
-                        <p className="mt-3 text-[9px] text-[#a0a693]">
+                        <p className="mt-3 text-[9px] text-muted">
                           {stat.sub}
                         </p>
                       </div>
                     ))}
                   </div>
-                  <section className="overflow-hidden rounded-xl border border-[#dfe5d7] bg-[#fdfefa]">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e9de] px-5 py-5">
+                  <section className="overflow-hidden rounded-xl border border-border bg-background">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-5">
                       <div className="flex items-center gap-3">
                         <h2 className="text-sm font-medium">Svi produkti</h2>
-                        <span className="rounded-full bg-[#ecf1e5] px-2 py-0.5 text-[10px] text-[#7c8d6b]">
+                        <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] text-muted">
                           {data.products.length}
                         </span>
                       </div>
                       <div className="flex gap-4">
-                        <span className="hidden items-center gap-1.5 text-[10px] text-[#97a08d] sm:flex">
+                        <span className="hidden items-center gap-1.5 text-[10px] text-muted sm:flex">
                           <RefreshCw size={12} />
                           Usklađeno s web stranicom
                         </span>
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-3 px-5 py-4">
-                      <div className="flex min-w-[210px] flex-1 items-center gap-2 rounded-lg border border-[#e0e5d9] bg-[#fafbf7] px-3">
-                        <Search size={16} className="text-[#9aa68d]" />
+                      <div className="flex min-w-[210px] flex-1 items-center gap-2 rounded-lg border border-border bg-background px-3">
+                        <Search size={16} className="text-muted" />
                         <input
                           value={query}
                           onChange={(event) => setQuery(event.target.value)}
@@ -985,7 +985,7 @@ export function Admin() {
                         />
                       </div>
                       <select
-                        className="rounded-lg border border-[#e0e5d9] bg-white px-3 py-2.5 text-[11px] text-[#7b8970]"
+                        className="rounded-lg border border-border bg-white px-3 py-2.5 text-[11px] text-muted"
                         value={filter}
                         aria-label="Filtriraj kategorije"
                         onChange={(event) => setFilter(event.target.value)}
@@ -999,7 +999,7 @@ export function Admin() {
                         ))}
                       </select>
                       <select
-                        className="rounded-lg border border-[#e0e5d9] bg-white px-3 py-2.5 text-[11px] text-[#7b8970]"
+                        className="rounded-lg border border-border bg-white px-3 py-2.5 text-[11px] text-muted"
                         value={sort}
                         aria-label="Sortiraj produkte"
                         onChange={(event) => setSort(event.target.value)}
@@ -1009,12 +1009,12 @@ export function Admin() {
                         <option value="price">Cijena: niža prvo</option>
                       </select>
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 border-t border-[#edf0e7] px-5 py-4">
+                    <div className="flex flex-wrap items-center gap-3 border-t border-border px-5 py-4">
                       <select
                         aria-label="Filtriraj slike"
                         value={imageFilter}
                         onChange={(event) => setImageFilter(event.target.value)}
-                        className="rounded-lg border border-[#e0e5d9] bg-white px-3 py-2.5 text-xs"
+                        className="rounded-lg border border-border bg-white px-3 py-2.5 text-xs"
                       >
                         <option value="">Sve slike</option>
                         <option value="missing">Bez slike</option>
@@ -1026,7 +1026,7 @@ export function Admin() {
                         onChange={(event) =>
                           setStatusFilter(event.target.value)
                         }
-                        className="rounded-lg border border-[#e0e5d9] bg-white px-3 py-2.5 text-xs"
+                        className="rounded-lg border border-border bg-white px-3 py-2.5 text-xs"
                       >
                         <option value="">Svi statusi</option>
                         <option value="draft">Nacrti</option>
@@ -1038,18 +1038,18 @@ export function Admin() {
                         onChange={(event) =>
                           setReviewFilter(event.target.value)
                         }
-                        className="rounded-lg border border-[#e0e5d9] bg-white px-3 py-2.5 text-xs"
+                        className="rounded-lg border border-border bg-white px-3 py-2.5 text-xs"
                       >
                         <option value="">Svi podaci</option>
                         <option value="review">Za provjeru</option>
                       </select>
-                      <p className="text-xs text-[#7b8970]">
+                      <p className="text-xs text-muted">
                         {products.length} rezultata · Bez slike znači da URL
                         nije dodan.
                       </p>
                     </div>
                     {selected.length > 0 && (
-                      <div className="flex items-center gap-5 bg-[#eef2e6] px-5 py-3 text-xs">
+                      <div className="flex items-center gap-5 bg-brand-tint px-5 py-3 text-xs">
                         <span>{selected.length} odabrano</span>
                         <button
                           className="flex items-center gap-2 text-[#a46550]"
@@ -1068,7 +1068,7 @@ export function Admin() {
                     )}
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[730px] text-left">
-                        <thead className="border-y border-[#e6eadf] bg-[#f5f7ef] text-[9px] font-medium uppercase tracking-[0.07em] text-[#98a28b]">
+                        <thead className="border-y border-border bg-background text-[9px] font-medium uppercase tracking-[0.07em] text-muted">
                           <tr>
                             <th className="w-12 py-3 pl-5">
                               <input
@@ -1092,7 +1092,7 @@ export function Admin() {
                                         ),
                                   )
                                 }
-                                className="size-3.5 accent-[#567548]"
+                                className="size-3.5 accent-brand"
                               />
                             </th>
                             <th className="px-2">Produkt</th>
@@ -1106,7 +1106,7 @@ export function Admin() {
                           {visible.map((product) => (
                             <tr
                               key={product.id}
-                              className="border-b border-[#edf0e7] transition hover:bg-[#f6f8f1]"
+                              className="border-b border-border transition hover:bg-background"
                             >
                               <td className="pl-5">
                                 <input
@@ -1114,7 +1114,7 @@ export function Admin() {
                                   checked={selected.includes(product.id)}
                                   onChange={() => toggle(product.id)}
                                   aria-label={`Odaberi ${product.name}`}
-                                  className="size-3.5 accent-[#567548]"
+                                  className="size-3.5 accent-brand"
                                 />
                               </td>
                               <td className="px-2 py-5">
@@ -1132,11 +1132,11 @@ export function Admin() {
                                     >
                                       {product.name}
                                     </button>
-                                    <p className="mt-1 text-[10px] text-[#9aa28e]">
+                                    <p className="mt-1 text-[10px] text-muted">
                                       {product.brand ||
                                         "Proizvođač nije unesen"}
                                     </p>
-                                    <p className="mt-1 break-all text-[10px] text-[#9aa28e]">
+                                    <p className="mt-1 break-all text-[10px] text-muted">
                                       Šifra: {product.sku || "—"} · Barkod:{" "}
                                       {product.barcode || "—"}
                                     </p>
@@ -1151,7 +1151,7 @@ export function Admin() {
                                 </div>
                               </td>
                               <td className="px-4">
-                                <span className="rounded-md bg-[#f1f4ea] px-2 py-1 text-[10px] text-[#829273]">
+                                <span className="rounded-md bg-brand-tint px-2 py-1 text-[10px] text-muted">
                                   {data.categories.find(
                                     (item) => item.id === product.category,
                                   )?.name || "Bez kategorije"}
@@ -1162,14 +1162,14 @@ export function Admin() {
                                   {currency(product.price)}
                                 </p>
                                 {product.oldPrice && (
-                                  <p className="mt-1 text-[9px] text-[#a8ad9d] line-through">
+                                  <p className="mt-1 text-[9px] text-muted line-through">
                                     {currency(product.oldPrice)}
                                   </p>
                                 )}
                               </td>
                               <td className="px-4">
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf3e6] px-2 py-1 text-[9px] text-[#77955c]">
-                                  <span className="size-1 rounded-full bg-[#8faa74]" />
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-tint px-2 py-1 text-[9px] text-muted">
+                                  <span className="size-1 rounded-full bg-brand" />
                                   {product.status === "published"
                                     ? "Objavljeno"
                                     : "Nacrt"}
@@ -1186,7 +1186,7 @@ export function Admin() {
                                         entry: product,
                                       })
                                     }
-                                    className="rounded-md p-2 text-[#89987a] hover:bg-[#e8eedf]"
+                                    className="rounded-md p-2 text-muted hover:bg-brand-soft"
                                   >
                                     <Pencil size={14} />
                                   </button>
@@ -1207,11 +1207,11 @@ export function Admin() {
                       {!visible.length && (
                         <div className="p-14 text-center">
                           <Package
-                            className="mx-auto mb-4 text-[#9bab88]"
+                            className="mx-auto mb-4 text-muted"
                             size={30}
                           />
                           <p className="text-sm">Nema pronađenih produkata</p>
-                          <p className="mt-2 text-xs text-[#929d86]">
+                          <p className="mt-2 text-xs text-muted">
                             Promijenite kriterije ili dodajte prvi produkt.
                           </p>
                         </div>
@@ -1225,7 +1225,7 @@ export function Admin() {
                       />
                     </div>
                   </section>
-                  <div className="mt-6 flex items-center gap-2 text-[10px] text-[#9ba48e]">
+                  <div className="mt-6 flex items-center gap-2 text-[10px] text-muted">
                     <Image size={14} />
                     Slike, nazivi i cijene dolaze iz zajedničkog kataloga — bez
                     duplog unosa.
@@ -1234,8 +1234,8 @@ export function Admin() {
               )}
               {(section === "kategorije" || section === "clanci") && (
                 <>
-                  <div className="mb-6 flex max-w-md items-center gap-3 rounded-lg border border-[#dfe5d7] bg-white px-4">
-                    <Search size={17} className="text-[#97a38a]" />
+                  <div className="mb-6 flex max-w-md items-center gap-3 rounded-lg border border-border bg-white px-4">
+                    <Search size={17} className="text-muted" />
                     <input
                       className="w-full bg-transparent py-3 text-xs outline-none"
                       aria-label="Pretraži sadržaj"
@@ -1258,7 +1258,7 @@ export function Admin() {
                       .map((item) => (
                         <article
                           key={item.id}
-                          className="overflow-hidden rounded-xl border border-[#e1e6da] bg-[#fdfefa]"
+                          className="overflow-hidden rounded-xl border border-border bg-background"
                         >
                           {"title" in item ? (
                             <img
@@ -1268,13 +1268,13 @@ export function Admin() {
                             />
                           ) : (
                             <div className="px-5 pt-5">
-                              <span className="grid size-10 place-items-center rounded-lg bg-[#eaf0e1]">
+                              <span className="grid size-10 place-items-center rounded-lg bg-brand-soft">
                                 <CategoryIcon icon={item.icon} />
                               </span>
                             </div>
                           )}
                           <div className="p-5">
-                            <p className="mb-2 text-[10px] text-[#8d9a7d]">
+                            <p className="mb-2 text-[10px] text-muted">
                               {"title" in item
                                 ? item.tag
                                 : `${data.products.filter((product) => product.category === item.id).length} produkata`}
@@ -1282,14 +1282,14 @@ export function Admin() {
                             <h2 className="text-base font-medium">
                               {"name" in item ? item.name : item.title}
                             </h2>
-                            <p className="mt-3 line-clamp-2 text-xs leading-6 text-[#909b83]">
+                            <p className="mt-3 line-clamp-2 text-xs leading-6 text-muted">
                               {"description" in item
                                 ? item.description
                                 : item.summary}
                             </p>
-                            <div className="mt-6 flex items-center justify-between border-t border-[#e7ebdf] pt-4">
+                            <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
                               <StorefrontLink
-                                className="flex items-center gap-1 text-[10px] text-[#869775]"
+                                className="flex items-center gap-1 text-[10px] text-muted"
                                 to={
                                   section === "kategorije"
                                     ? `/kategorije/${item.id}`
@@ -1311,7 +1311,7 @@ export function Admin() {
                                 >
                                   <Pencil
                                     size={14}
-                                    className="text-[#7c9069]"
+                                    className="text-muted"
                                   />
                                 </button>
                                 <button
@@ -1336,7 +1336,7 @@ export function Admin() {
                       .toLocaleLowerCase()
                       .includes(query.toLocaleLowerCase()),
                   ) && (
-                    <p className="rounded-xl border border-[#e1e6da] bg-white p-12 text-center text-sm text-[#879775]">
+                    <p className="rounded-xl border border-border bg-white p-12 text-center text-sm text-muted">
                       Nema sadržaja za prikaz. Dodajte novu stavku ili
                       promijenite pretragu.
                     </p>
@@ -1344,36 +1344,36 @@ export function Admin() {
                 </>
               )}
               {section === "posta" && (
-                <section className="overflow-hidden rounded-xl border border-[#dfe5d7] bg-[#fdfefa]">
-                  <div className="flex items-center gap-3 border-b border-[#e4e9dc] p-5">
-                    <Inbox size={18} className="text-[#81966d]" />
+                <section className="overflow-hidden rounded-xl border border-border bg-background">
+                  <div className="flex items-center gap-3 border-b border-border p-5">
+                    <Inbox size={18} className="text-muted" />
                     <h2 className="text-sm font-medium">Dolazna pošta</h2>
-                    <span className="rounded-full bg-[#edf2e5] px-2 py-0.5 text-[10px] text-[#81966d]">
+                    <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10px] text-muted">
                       0
                     </span>
                   </div>
                   <div className="mx-auto flex max-w-md flex-col items-center px-6 py-20 text-center">
-                    <span className="grid size-20 place-items-center rounded-2xl border border-[#e1e8d8] bg-[#f1f5e9]">
+                    <span className="grid size-20 place-items-center rounded-2xl border border-border bg-brand-tint">
                       <Mail
                         size={33}
                         strokeWidth={1.25}
-                        className="text-[#8da477]"
+                        className="text-muted"
                       />
                     </span>
                     <h2 className="mt-7 text-xl font-medium">
                       Spremni za razgovor.
                     </h2>
-                    <p className="mt-3 text-xs leading-6 text-[#8d9a7c]">
+                    <p className="mt-3 text-xs leading-6 text-muted">
                       Ovdje će se prikazivati pitanja za farmaceuta i poruke s
                       kontakt stranice.
                     </p>
-                    <p className="mt-5 rounded-lg bg-[#f3f5ec] p-4 text-[11px] leading-6 text-[#96a187]">
+                    <p className="mt-5 rounded-lg bg-brand-tint p-4 text-[11px] leading-6 text-muted">
                       Prijem i slanje poruka još nisu povezani s backendom. Nema
                       demonstracijskih poruka niti simuliranog slanja.
                     </p>
                     <StorefrontLink
                       to="/kontakt"
-                      className="mt-6 flex items-center gap-2 text-xs text-[#71895b]"
+                      className="mt-6 flex items-center gap-2 text-xs text-muted"
                     >
                       Pogledaj kontakt stranicu
                       <ArrowUpRight size={14} />
@@ -1388,7 +1388,7 @@ export function Admin() {
               )}
             </>
           )}
-          <footer className="mt-10 flex items-center justify-between border-t border-[#e0e6d7] pt-5 text-[9px] text-[#a0a892]">
+          <footer className="mt-10 flex items-center justify-between border-t border-border pt-5 text-[9px] text-muted">
             <span>Online apoteka · Administrativni prostor</span>
             <span>Pažljivo, u svakom detalju.</span>
           </footer>
@@ -1416,7 +1416,7 @@ export function Admin() {
             <h2 className="mt-5 text-xl font-medium">
               Obrisati odabrani sadržaj?
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#89967d]">
+            <p className="mt-3 text-sm leading-6 text-muted">
               Broj odabranih stavki: {deleting.length}. Sadržaj će biti uklonjen
               i s javne stranice. Ova radnja se ne može poništiti.
             </p>
@@ -1432,7 +1432,7 @@ export function Admin() {
               <button
                 disabled={busy}
                 onClick={() => setDeleting(null)}
-                className="rounded-lg border border-[#dfe5d7] px-4 py-2.5 text-xs"
+                className="rounded-lg border border-border px-4 py-2.5 text-xs"
               >
                 Odustani
               </button>

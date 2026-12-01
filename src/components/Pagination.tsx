@@ -21,13 +21,13 @@ export function Pagination({
     .filter((n) => n >= 1 && n <= pages)
     .sort((a, b) => a - b)
   const button =
-    "inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-[#dfe5d7] px-2 text-xs transition hover:bg-[#e8eedf] disabled:opacity-30"
+    "inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-border px-2 text-xs transition hover:bg-brand-soft disabled:opacity-30"
   return (
     <nav
       aria-label="Stranice sadržaja"
       className="flex flex-wrap items-center justify-between gap-4 py-5"
     >
-      <p aria-live="polite" className="text-xs text-[#7b8970]">
+      <p aria-live="polite" className="text-xs text-muted">
         Prikaz {start}–{end} od {total} · Stranica {page} od {pages}
       </p>
       {pages > 1 && (
@@ -51,7 +51,7 @@ export function Pagination({
               <button
                 type="button"
                 className={`${button} ${
-                  n === page ? "bg-[#294f41] text-white" : ""
+                  n === page ? "bg-brand text-brand-ink" : ""
                 }`}
                 aria-label={`Stranica ${n}`}
                 aria-current={n === page ? "page" : undefined}
