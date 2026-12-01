@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { supabase } from "../lib/supabase"
 import { readCatalog } from "../lib/catalog"
 import { productChanges } from "./product-tools"
@@ -21,6 +21,7 @@ export type Product = {
   reviewFlags?: string[]
 }
 export type Category = {
+  parentId?: string
   id: string
   name: string
   description: string
@@ -43,6 +44,7 @@ export type Collection = {
   items: { productId: string; discount: number }[]
 }
 export type Catalog = {
+  categorySeedVersion?: number
   articleSeedVersion?: number
   collections?: { sale: Collection; popular: Collection }
   products: Product[]
@@ -55,6 +57,7 @@ export type Catalog = {
 export const remoteCatalog = true
 export function useCatalog() {
   const [data, setData] = useState<Catalog | null>(null)
+  const persistedProducts = useRef<Product[]>([])
   const [version, setVersion] = useState(0)
   const [error, setError] = useState("")
   useEffect(() => {
@@ -62,6 +65,7 @@ export function useCatalog() {
     readCatalog(controller.signal, true)
       .then((result) => {
         if (controller.signal.aborted) return
+        persistedProducts.current = result.persistedProducts
         setData(result.content)
         setVersion(result.version)
       })
@@ -73,7 +77,7 @@ export function useCatalog() {
   }, [])
   const save = async (next: Catalog) => {
     if (!data) throw new Error("Katalog nije učitan.")
-    const delta = productChanges(data.products, next.products)
+    const delta = productChanges(persistedProducts.current, next.products)
     const { data: updated, error: failure } = await supabase.rpc(
       "save_admin_content",
       {
@@ -81,6 +85,7 @@ export function useCatalog() {
         deleted_ids: delta.deleted,
         next_metadata: {
           categories: next.categories,
+          categorySeedVersion: next.categorySeedVersion,
           advice: next.advice,
           articleSeedVersion: next.articleSeedVersion,
           hero: next.hero,
@@ -96,6 +101,7 @@ export function useCatalog() {
           ? "Katalog je promijenjen u drugom prozoru. Osvježite stranicu prije ponovnog uređivanja."
           : "Spremanje nije uspjelo. Provjerite pristup i podatke.",
       )
+    persistedProducts.current = next.products
     setData(next)
     setVersion(Number(updated))
   }

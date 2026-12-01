@@ -1,9 +1,36 @@
-.hero-carousel { touch-action: pan-y pinch-zoom; }
+.hero-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 360px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 65%, var(--color-border)), color-mix(in srgb, var(--color-brand-aqua) 65%, var(--color-border))) border-box;
+  box-shadow: 0 12px 32px -18px #143c2b38, 0 2px 6px #143c2b0a;
+  touch-action: pan-y pinch-zoom;
+}
+:root[data-theme="dark"] .hero-carousel { box-shadow: 0 18px 48px -18px #0007, 0 1px 0 #ffffff08 inset; }
+.carousel-media { position: relative; isolation: isolate; min-width: 0; min-height: 0; overflow: hidden; background: var(--color-brand-tint); }
+.carousel-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; padding: 0; }
+.hero-carousel-slide { grid-area: 1 / 1; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.carousel-pagination { position: absolute; top: 12px; right: 12px; z-index: 10; }
+.carousel-caption { padding: 16px 20px; border-top: 1px solid var(--color-border); background: var(--brand-wash); }
+@media (min-width: 640px) { .hero-carousel { height: 390px; } }
+@media (min-width: 768px) { .hero-carousel { height: 440px; } }
+
 .hero-carousel-slide { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 550ms ease, visibility 550ms; }
 .hero-carousel-slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
-.carousel-control { display: grid; min-width: 44px; min-height: 44px; flex-shrink: 0; place-items: center; border-radius: 10px; color: #fff; transition: background-color 160ms; }
-.carousel-control:hover { background-color: #ffffff1f; }
-.hero-carousel :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.carousel-dot { width: 6px; height: 6px; border-radius: 999px; background: #ffffff80; transition: width 220ms, background-color 220ms; }
-.carousel-dot.is-active { width: 22px; background: var(--brand-gradient); }
-@media (prefers-reduced-motion: reduce) { .hero-carousel-slide, .carousel-dot, .carousel-control { transition: none; } }
+.carousel-dot-button { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 999px; }
+.carousel-dot { width: 7px; height: 7px; border-radius: 999px; background: #ffffffb3; box-shadow: 0 1px 4px #0004; transition: width 220ms, background-color 220ms; }
+.carousel-dot.is-active { width: 21px; background: var(--color-brand); }
+.carousel-arrow { position: absolute; top: 29%; transform: translateY(-50%); z-index: 10; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-foreground); box-shadow: 0 2px 10px #0001; transition: opacity 180ms, transform 180ms; }
+.carousel-arrow-previous { left: 12px; }
+.carousel-arrow-next { right: 12px; }
+.carousel-arrow:hover { transform: translateY(-50%) scale(1.05); }
+@media (hover: hover) { .carousel-arrow { opacity: 0; } .hero-carousel:hover .carousel-arrow, .hero-carousel:focus-within .carousel-arrow { opacity: 1; } }
+.hero-carousel :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+/* Rotation remains operable from a keyboard without adding playback chrome. */
+.carousel-accessibility-control { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.carousel-accessibility-control:focus-visible { z-index: 20; top: 12px; left: 12px; width: auto; height: auto; max-width: calc(100% - 24px); padding: 12px; overflow: visible; clip-path: none; white-space: normal; border-radius: 8px; background: var(--color-surface); color: var(--color-foreground); }
+@media (prefers-reduced-motion: reduce) { .hero-carousel-slide, .carousel-dot, .carousel-arrow { transition: none; } }

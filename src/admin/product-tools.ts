@@ -1,7 +1,7 @@
 import type { Product } from './catalog'
 
 export function effectiveReviewFlags(product: Product) {
-  const flags = (product.reviewFlags || []).filter(flag => flag !== 'missing_brand' && flag !== 'zero_price')
+  const flags = (product.reviewFlags || []).filter(flag => flag !== 'missing_brand' && flag !== 'zero_price' && flag !== 'category_auto_v1' && flag !== 'category_manual')
   if (!product.brand.trim()) flags.push('missing_brand')
   if (product.price <= 0) flags.push('zero_price')
   return flags
@@ -13,7 +13,7 @@ export function matchesProduct(product: Product, query: string, category: string
     && (!category || (category === '__none' ? !product.category : product.category === category))
     && (!image || (image === 'missing' ? !product.image.trim() : Boolean(product.image.trim())))
     && (!status || product.status === status)
-    && (!review || effectiveReviewFlags(product).length > 0)
+    && (!review || (review === 'category' ? Boolean(product.reviewFlags?.includes('category_review')) : review === 'regulatory' ? Boolean(product.reviewFlags?.includes('regulatory_review')) : effectiveReviewFlags(product).length > 0))
 }
 
 export function productChanges(previous: Product[], next: Product[]) {
@@ -26,6 +26,8 @@ export function productChanges(previous: Product[], next: Product[]) {
 }
 
 export const reviewLabels: Record<string, string> = {
+  category_review: 'Potrebno potvrditi kategoriju',
+  regulatory_review: 'Provjeriti regulatorni status i podobnost za online prodaju',
   duplicate_barcode: 'Barkod koristi više artikala',
   invalid_barcode: 'Provjeriti format ili kontrolnu cifru barkoda',
   missing_brand: 'Nedostaje proizvođač',

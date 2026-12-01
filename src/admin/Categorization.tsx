@@ -1,0 +1,29 @@
+import { useMemo, useState } from 'react'
+import { Search, CheckCircle2, ListTree, AlertCircle, Pencil } from 'lucide-react'
+import type { Catalog, Product } from './catalog'
+import { applyProductCategorization, categorizeProduct } from '../lib/product-categorization'
+import { categoryIds, categoryLabel } from '../lib/category-tree'
+import { Pagination } from '../components/Pagination'
+import { paginate } from '../lib/pagination'
+export function Categorization({data,save,editProduct}: {data:Catalog;save:(data:Catalog)=>Promise<void>;editProduct:(product:Product)=>void}) {
+  const [query,setQuery]=useState('')
+  const [filter,setFilter]=useState('')
+  const [target,setTarget]=useState('')
+  const [page,setPage]=useState(1)
+  const [busy,setBusy]=useState(false)
+  const [notice,setNotice]=useState('')
+  const rows=useMemo(()=>data.products.map(product=>({product,suggestion:categorizeProduct(product,data.categories)})),[data])
+  const counts={high:rows.filter(r=>r.suggestion.confidence==='high').length,review:rows.filter(r=>r.suggestion.confidence==='review').length,manual:rows.filter(r=>r.suggestion.confidence==='manual').length}
+  const targetIds=target?categoryIds(data.categories,target):null
+  const filtered=rows.filter(({product,suggestion})=>(!filter||suggestion.confidence===filter) && (!targetIds||targetIds.has(suggestion.categoryId)) && (product.name+' '+product.brand+' '+(product.sku||'')).toLocaleLowerCase().includes(query.toLocaleLowerCase()))
+  const pagination=paginate(filtered,page,25)
+  const apply=async()=>{
+    setBusy(true);setNotice('')
+    try {await save({...data,products:applyProductCategorization(data.products,data.categories)});setNotice('Razvrstavanje je sačuvano. Nesigurni proizvodi označeni su za pregled; ručno potvrđene kategorije su zadržane.')}catch(error){setNotice(error instanceof Error?error.message:'Spremanje nije uspjelo.')}finally{setBusy(false)}
+  }
+  return <section className="space-y-5"><div className="grid gap-3 sm:grid-cols-3">{[{label:'Pouzdani prijedlozi',value:counts.high,Icon:ListTree},{label:'Potreban ručni pregled',value:counts.review,Icon:AlertCircle},{label:'Ručno potvrđeno',value:counts.manual,Icon:CheckCircle2}].map(({label,value,Icon})=><div key={label} className="rounded-xl border border-border bg-surface p-5"><Icon size={20} className="text-brand-strong"/><p className="mt-3 text-2xl font-semibold">{value}</p><p className="mt-1 text-sm text-muted">{label}</p></div>)}</div>
+  <div className="rounded-xl border border-border bg-brand-wash p-5 text-sm leading-6"><p>Prijedlozi koriste naziv proizvoda i lokalno sačuvane podatke. Nesigurni proizvodi smještaju se u <strong>Zdravlje › Ostalo</strong> i označavaju za pregled. Ručno potvrđene kategorije se ne mijenjaju.</p><p className="mt-2 text-muted">Cijene, slike i status objave ostaju isti. Razvrstavanje ne potvrđuje da je proizvod dozvoljen za online prodaju.</p><button disabled={busy} onClick={apply} className="mt-4 min-h-11 rounded-lg bg-brand bg-brand-gradient px-5 py-3 font-semibold text-brand-ink disabled:opacity-50">{busy?'Spremanje…':'Primijeni razvrstavanje'}</button></div>
+  {notice&&<p role="status" className="rounded-lg border border-border bg-surface p-4 text-sm">{notice}</p>}
+  <div className="overflow-hidden rounded-xl border border-border bg-surface"><div className="flex flex-wrap gap-3 p-5"><label className="flex flex-1 items-center gap-2 rounded-lg border border-border px-3"><Search size={17}/><input aria-label="Pretraži razvrstavanje" className="min-w-0 flex-1 bg-transparent text-sm" placeholder="Naziv, brend ili šifra…" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}}/></label><select aria-label="Status razvrstavanja" value={filter} onChange={e=>{setFilter(e.target.value);setPage(1)}} className="rounded-lg border border-border px-3 text-sm"><option value="">Svi prijedlozi</option><option value="high">Pouzdani prijedlozi</option><option value="review">Ručni pregled</option><option value="manual">Ručno potvrđeno</option></select><select aria-label="Predložena kategorija" className="max-w-full rounded-lg border border-border px-3 text-sm" value={target} onChange={e=>{setTarget(e.target.value);setPage(1)}}><option value="">Sve predložene kategorije</option>{data.categories.map(c=><option key={c.id} value={c.id}>{categoryLabel(data.categories,c.id)}</option>)}</select></div>
+  <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm"><thead className="border-y border-border bg-brand-tint text-xs text-muted"><tr><th className="px-5 py-3">Proizvod</th><th className="px-5 py-3">Trenutna kategorija</th><th className="px-5 py-3">Prijedlog i osnova</th></tr></thead><tbody>{pagination.items.map(({product,suggestion})=><tr key={product.id} className="border-b border-border"><td className="max-w-64 px-5 py-4"><button type="button" onClick={()=>editProduct(product)} className="inline-flex items-center gap-2 text-left font-medium hover:underline">{product.name}<Pencil size={13} className="shrink-0"/></button><p className="mt-1 text-xs text-muted">{product.sku||product.id} · {product.status==='published'?'Objavljeno':'Nacrt'}</p></td><td className="max-w-56 px-5 py-4">{categoryLabel(data.categories,product.category)||'Bez kategorije'}</td><td className="max-w-md px-5 py-4"><p className="font-medium">{categoryLabel(data.categories,suggestion.categoryId)||'Nedostaje ciljna kategorija'}</p><p className="mt-1 text-xs text-muted">{suggestion.reason}</p><span className="mt-2 inline-block rounded-md bg-brand-soft px-2 py-1 text-xs">{suggestion.confidence==='review'?'Za pregled':suggestion.confidence==='manual'?'Ručno potvrđeno':'Prijedlog'}</span></td></tr>)}</tbody></table>{!filtered.length&&<p className="p-8 text-center text-sm text-muted">Nema rezultata.</p>}</div><div className="px-5"><Pagination {...pagination} total={filtered.length} onChange={setPage}/></div></div></section>
+}

@@ -1,0 +1,77 @@
+{
+  "source": "https://zdravo.ba/",
+  "evidence": "Four category branches supplied by user; Drogerija remains unconfirmed.",
+  "complete": false,
+  "mainCategories": 5,
+  "subcategories": 39,
+  "groups": [
+    {
+      "name": "Zdravlje",
+      "children": [
+        "Mišići / zglobovi / kosti",
+        "Infekcije (bakterijske, gljivične, parazitne)",
+        "Krvni sudovi / krvni pritisak / cirkulacija",
+        "Hormonalni sistem / dijabetes / štitnjača",
+        "Vitalnost",
+        "Metabolizam / holesterol / masnoće u krvi",
+        "Imunitet / alergije / intolerancije",
+        "Vitamini i minerali",
+        "Koža / kosa / nokti",
+        "Spolnost / afrodizijaci / potencija",
+        "Urogenitalni sistem",
+        "Oči / Uši / Usta",
+        "Nervni sistem / pamćenje / psiha",
+        "Probavni i disajni sistem",
+        "Ostalo"
+      ],
+      "evidence": "Exact names supplied by the user in chat"
+    },
+    {
+      "name": "Ljepota i njega",
+      "children": [
+        "Parfemi",
+        "Sunce i more",
+        "Kupke",
+        "Njega tijela",
+        "Njega kose i noktiju",
+        "Njega lica",
+        "Šminka"
+      ],
+      "evidence": "Exact names supplied by the user in chat"
+    },
+    {
+      "name": "Sport i rekreacija",
+      "children": [
+        "Energy booster",
+        "Aminokiseline i Proteini",
+        "Slim / Fit",
+        "Preparati za lokalnu upotrebu",
+        "Dodatna oprema",
+        "Vitamini i minerali",
+        "Pića",
+        "Ostalo"
+      ],
+      "evidence": "Exact names supplied by the user in chat"
+    },
+    {
+      "name": "Aparati i pomagala",
+      "children": [
+        "Njega zuba",
+        "Dječiji program",
+        "Naočale",
+        "Inhalacija",
+        "Dijabetes",
+        "Termometri",
+        "Tlakomjeri",
+        "Toplomjeri",
+        "Ostali aparati i pomagala"
+      ],
+      "evidence": "Exact names supplied by the user in chat"
+    },
+    {
+      "name": "Drogerija",
+      "children": [],
+      "note": "Mentioned in the homepage introduction; subcategories not verified."
+    }
+  ]
+}

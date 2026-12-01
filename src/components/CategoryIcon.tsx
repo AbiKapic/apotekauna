@@ -1,4 +1,4 @@
-import { Leaf, HeartPulse, Droplets, Baby, Sun, Pill } from "lucide-react"
+import { Leaf, HeartPulse, Droplets, Baby, Sun, Pill, Bone, ShieldCheck, Zap, Eye, Brain, Plus, Gauge, Dumbbell } from "lucide-react"
 export const categoryIcons = {
   leaf: Leaf,
   heart: HeartPulse,
@@ -6,6 +6,15 @@ export const categoryIcons = {
   baby: Baby,
   sun: Sun,
   pill: Pill,
+  bone: Bone,
+  shield: ShieldCheck,
+  energy: Zap,
+  eye: Eye,
+  brain: Brain,
+  droplet: Droplets,
+  plus: Plus,
+  gauge: Gauge,
+  sport: Dumbbell,
 }
 export function CategoryIcon({ icon }: { icon: string }) {
   const Icon = categoryIcons[(icon as keyof typeof categoryIcons)] || Leaf

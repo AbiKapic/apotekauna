@@ -7,14 +7,21 @@
   },
   "categories": [
     {
+      "id": "zdravlje",
+      "name": "Zdravlje",
+      "description": "Pregled proizvoda prema vašim potrebama.",
+      "icon": "heart"
+    },
+    {
       "id": "imunitet",
-      "name": "Imunitet",
+      "name": "Imunitet / alergije / intolerancije",
       "icon": "heart",
-      "description": "Podrška organizmu tokom cijele godine."
+      "description": "Podrška organizmu tokom cijele godine.",
+      "parentId": "zdravlje"
     },
     {
       "id": "njega",
-      "name": "Njega i ljepota",
+      "name": "Ljepota i njega",
       "icon": "beauty",
       "description": "Svakodnevna njega kože i tijela."
     },
@@ -22,25 +29,279 @@
       "id": "vitamini",
       "name": "Vitamini i minerali",
       "icon": "pill",
-      "description": "Dodatna podrška vašim potrebama."
-    },
-    {
-      "id": "beba",
-      "name": "Mama i beba",
-      "icon": "baby",
-      "description": "Pažljiva njega za najmlađe."
-    },
-    {
-      "id": "prirodno",
-      "name": "Prirodno zdravlje",
-      "icon": "leaf",
-      "description": "Odabrani biljni proizvodi."
+      "description": "Dodatna podrška vašim potrebama.",
+      "parentId": "zdravlje"
     },
     {
       "id": "sunce",
-      "name": "Zaštita od sunca",
+      "name": "Sunce i more",
       "icon": "sun",
-      "description": "Zaštita i njega svakoga dana."
+      "description": "Zaštita i njega svakoga dana.",
+      "parentId": "njega"
+    },
+    {
+      "id": "misici-zglobovi-kosti",
+      "name": "Mišići / zglobovi / kosti",
+      "icon": "bone",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "infekcije",
+      "name": "Infekcije (bakterijske, gljivične, parazitne)",
+      "icon": "shield",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "krvni-sudovi-pritisak-cirkulacija",
+      "name": "Krvni sudovi / krvni pritisak / cirkulacija",
+      "icon": "heart",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "hormonalni-sistem",
+      "name": "Hormonalni sistem / dijabetes / štitnjača",
+      "icon": "pill",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "vitalnost",
+      "name": "Vitalnost",
+      "icon": "energy",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "metabolizam-holesterol",
+      "name": "Metabolizam / holesterol / masnoće u krvi",
+      "icon": "heart",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "koza-kosa-nokti",
+      "name": "Koža / kosa / nokti",
+      "icon": "beauty",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "spolnost",
+      "name": "Spolnost / afrodizijaci / potencija",
+      "icon": "heart",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "urogenitalni-sistem",
+      "name": "Urogenitalni sistem",
+      "icon": "droplet",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "oci-usi-usta",
+      "name": "Oči / Uši / Usta",
+      "icon": "eye",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "nervni-sistem",
+      "name": "Nervni sistem / pamćenje / psiha",
+      "icon": "brain",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "probavni-disajni-sistem",
+      "name": "Probavni i disajni sistem",
+      "icon": "leaf",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "zdravlje-ostalo",
+      "name": "Ostalo",
+      "icon": "plus",
+      "description": "",
+      "parentId": "zdravlje"
+    },
+    {
+      "id": "aparati-i-pomagala",
+      "name": "Aparati i pomagala",
+      "icon": "gauge",
+      "description": "Aparati, oprema i pomagala za svakodnevnu upotrebu."
+    },
+    {
+      "id": "njega-zuba",
+      "name": "Njega zuba",
+      "icon": "plus",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "djeciji-program",
+      "name": "Dječiji program",
+      "icon": "baby",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "naocale",
+      "name": "Naočale",
+      "icon": "eye",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "inhalacija",
+      "name": "Inhalacija",
+      "icon": "leaf",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "dijabetes",
+      "name": "Dijabetes",
+      "icon": "droplet",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "termometri",
+      "name": "Termometri",
+      "icon": "gauge",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "tlakomjeri",
+      "name": "Tlakomjeri",
+      "icon": "heart",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "toplomjeri",
+      "name": "Toplomjeri",
+      "icon": "gauge",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "ostali-aparati-i-pomagala",
+      "name": "Ostali aparati i pomagala",
+      "icon": "plus",
+      "description": "",
+      "parentId": "aparati-i-pomagala"
+    },
+    {
+      "id": "sport-i-rekreacija",
+      "name": "Sport i rekreacija",
+      "icon": "sport",
+      "description": "Proizvodi i oprema za aktivan život."
+    },
+    {
+      "id": "energy-booster",
+      "name": "Energy booster",
+      "icon": "energy",
+      "description": "",
+      "parentId": "sport-i-rekreacija"
+    },
+    {
+      "id": "proteini",
+      "name": "Aminokiseline i Proteini",
+      "icon": "sport",
+      "description": "",
+      "parentId": "sport-i-rekreacija"
+    },
+    {
+      "id": "slim-fit",
+      "name": "Slim / Fit",
+      "icon": "sport",
+      "description": "",
+      "parentId": "sport-i-rekreacija"
+    },
+    {
+      "id": "preparati-za-lokalnu-upotrebu",
+      "name": "Preparati za lokalnu upotrebu",
+      "icon": "beauty",
+      "description": "",
+      "parentId": "sport-i-rekreacija"
+    },
+    {
+      "id": "dodatna-oprema",
+      "name": "Dodatna oprema",
+      "icon": "plus",
+      "description": "",
+      "parentId": "sport-i-rekreacija"
+    },
+    {
+      "id": "vitamini-i-minerali-s",
+      "name": "Vitamini i minerali",
+      "icon": "pill",
+      "description": "",
+      "parentId": "sport-i-rekreacija"
+    },
+    {
+      "id": "pica",
+      "name": "Pića",
+      "icon": "droplet",
+      "description": "",
+      "parentId": "sport-i-rekreacija"
+    },
+    {
+      "id": "ostalo-sport-i-spa",
+      "name": "Ostalo",
+      "icon": "plus",
+      "description": "",
+      "parentId": "sport-i-rekreacija"
+    },
+    {
+      "id": "parfemi",
+      "name": "Parfemi",
+      "icon": "beauty",
+      "description": "",
+      "parentId": "njega"
+    },
+    {
+      "id": "kupke",
+      "name": "Kupke",
+      "icon": "droplet",
+      "description": "",
+      "parentId": "njega"
+    },
+    {
+      "id": "njega-tijela",
+      "name": "Njega tijela",
+      "icon": "beauty",
+      "description": "",
+      "parentId": "njega"
+    },
+    {
+      "id": "njega-kose-i-noktiju",
+      "name": "Njega kose i noktiju",
+      "icon": "beauty",
+      "description": "",
+      "parentId": "njega"
+    },
+    {
+      "id": "njega-lica",
+      "name": "Njega lica",
+      "icon": "beauty",
+      "description": "",
+      "parentId": "njega"
+    },
+    {
+      "id": "sminka",
+      "name": "Šminka",
+      "icon": "beauty",
+      "description": "",
+      "parentId": "njega"
     }
   ],
   "products": [
@@ -80,7 +341,7 @@
       "id": "ehinacea",
       "name": "Biljne kapi Ehinacea",
       "brand": "Herbalia",
-      "category": "prirodno",
+      "category": "zdravlje",
       "price": 14.9,
       "badge": "Novo",
       "description": "Biljni preparat · 50 ml",
@@ -208,5 +469,6 @@
         }
       ]
     }
-  }
+  },
+  "categorySeedVersion": 3
 }

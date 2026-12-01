@@ -1,3 +1,4 @@
+import { withReferenceCategories } from './reference-categories'
 import { withStarterArticles } from './starter-articles'
 import { supabase } from './supabase'
 import type { Catalog, Product } from '../admin/catalog'
@@ -37,7 +38,7 @@ export async function readCatalog(signal?: AbortSignal, admin = false) {
   if (error) throw error
   if (!data?.content || !Array.isArray(data.content.categories) || !Array.isArray(data.content.advice)) throw new Error('Katalog nema ispravnu strukturu.')
   const products = await readProducts(signal, admin)
-  return { content: withStarterArticles({ ...data.content, products } as Catalog), version: Number(data.version) }
+  return { content: withReferenceCategories(withStarterArticles({ ...data.content, products } as Catalog)), version: Number(data.version), persistedProducts: products }
 }
 
 export async function readStorefrontCatalog(signal: AbortSignal): Promise<Catalog> {
@@ -46,6 +47,6 @@ export async function readStorefrontCatalog(signal: AbortSignal): Promise<Catalo
     if (signal.aborted) throw error
     const response = await fetch(`${import.meta.env.BASE_URL}catalog.json`, { signal })
     if (!response.ok) throw error
-    return response.json()
+    return withReferenceCategories(await response.json())
   }
 }

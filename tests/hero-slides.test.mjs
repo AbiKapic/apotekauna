@@ -17,5 +17,5 @@ test('campaigns preserve the existing hero and use valid fallbacks for categorie
  assert.equal(getHeroSlides({...catalog, categories: [{id: 'njega'}]})[1].href, '/kategorije/njega')
  assert.equal(getHeroSlides({...catalog, hero: ''}).length, 2)
  assert.equal(new Set(slides.map(slide => slide.id)).size, slides.length)
- for (const slide of slides) { assert.ok(slide.alt && slide.title && slide.description && slide.linkLabel); assert.ok(slide.image.startsWith('https://')) }
+ for (const slide of slides) { assert.ok(slide.alt && slide.title && slide.description && slide.linkLabel); assert.ok(slide.image.startsWith('https://') || slide.image.startsWith('/images/hero/')) }
 })

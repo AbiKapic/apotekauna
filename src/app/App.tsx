@@ -1,3 +1,5 @@
+import { categoryIds, categoryLabel } from "../lib/category-tree"
+import { categoryIcons } from "../components/CategoryIcon"
 import { HeroCarousel } from "../components/HeroCarousel"
 import { getHeroSlides } from "../lib/hero-slides"
 import { Brand } from "../components/Brand"
@@ -33,6 +35,7 @@ import {
 } from "react-router"
 
 import {
+  Construction,
   ArrowRight,
   ArrowUpRight,
   Search,
@@ -90,19 +93,7 @@ const primary =
 
 const wrap = "mx-auto max-w-[1240px] px-6 lg:px-10"
 
-const icons: Record<string, typeof Leaf> = {
-  leaf: Leaf,
-
-  heart: HeartPulse,
-
-  beauty: Droplets,
-
-  baby: Baby,
-
-  sun: Sun,
-
-  pill: Pill,
-}
+const icons: Record<string, typeof Leaf> = categoryIcons
 
 function Root() {
   const [data, setData] = useState<Catalog | null>(null)
@@ -228,6 +219,12 @@ function Root() {
         </span>
       </div>
       <header className="store-header border-b border-border bg-surface">
+        <div className="development-notice" role="status">
+          <div className={`${wrap} flex min-h-10 items-center gap-2 py-2 text-xs font-semibold`}>
+            <Construction size={16} className="shrink-0" aria-hidden="true" />
+            <span>Stranica je u izradi. Online naručivanje trenutno nije dostupno.</span>
+          </div>
+        </div>
         <div
           className={`${wrap} flex h-20 items-center justify-between gap-3 lg:gap-5`}
         >
@@ -458,7 +455,7 @@ function Categories({ full = false }: { full?: boolean }) {
         full ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-6"
       }`}
     >
-      {data?.categories.map((category) => {
+      {data?.categories.filter(category => !category.parentId).map((category) => {
         const Icon = icons[category.icon] || Leaf
 
         return (
@@ -848,7 +845,7 @@ function CategoryPage() {
       title="Kategorije"
       subtitle="Pronađite njegu i podršku prilagođenu svojim potrebama."
     >
-      {data ? <Categories full /> : <Loading />}
+      {data ? <div className="space-y-8">{data.categories.filter(c => !c.parentId).map(parent => <section key={parent.id} className="rounded-2xl border border-border bg-surface p-5 sm:p-6"><Link to={'/kategorije/' + parent.id} className="inline-flex items-center gap-3 text-lg font-semibold"><span className="grid size-10 place-items-center rounded-xl bg-brand-wash">{(() => { const Icon = icons[parent.icon] || Leaf; return <Icon size={22}/> })()}</span>{parent.name}<ArrowRight size={17}/></Link>{parent.description && <p className="mt-3 text-sm text-muted">{parent.description}</p>}<div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{data.categories.filter(c => c.parentId === parent.id).map(child => <Link className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border px-3 py-3 text-sm hover:bg-brand-tint" key={child.id} to={'/kategorije/' + child.id}>{child.name}<ArrowRight size={14} className="shrink-0 text-muted"/></Link>)}</div></section>)}</div> : <Loading />}
     </Page>
   )
 }
@@ -872,11 +869,13 @@ function ProductsPage() {
 
   const selected = categoryId || params.get("category") || ""
 
+  const selectedIds = selected ? categoryIds(data.categories, selected) : null
+
   const products = data.products
 
     .filter(
       (item) =>
-        (!selected || item.category === selected) &&
+        (!selectedIds || selectedIds.has(item.category)) &&
         `${item.name} ${item.brand}`
 
           .toLowerCase()
@@ -907,6 +906,8 @@ function ProductsPage() {
       title={category?.name || "Proizvodi"}
       subtitle="Pažljivo odabrana ponuda za vaše zdravlje i njegu."
     >
+      {category?.parentId && <Link className="mb-5 inline-flex items-center gap-2 text-sm text-brand-strong" to={'/kategorije/' + category.parentId}><ArrowRight size={14} className="rotate-180"/>{categoryLabel(data.categories, category.parentId)}</Link>}
+      {category && <div className="mb-6 flex flex-wrap gap-2">{data.categories.filter(c => c.parentId === category.id).map(child => <Link key={child.id} to={'/kategorije/' + child.id} className="rounded-lg border border-border bg-surface px-3 py-2 text-sm hover:border-brand">{child.name}</Link>)}</div>}
       <div className="mb-8 flex flex-wrap gap-3">
         <input
           className="rounded-lg border border-border bg-surface bg-panel-gradient px-4 py-3 text-sm"
@@ -941,7 +942,7 @@ function ProductsPage() {
             <option value="">Sve kategorije</option>
             {data.categories.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.name}
+                {categoryLabel(data.categories, item.id)}
               </option>
             ))}
           </select>

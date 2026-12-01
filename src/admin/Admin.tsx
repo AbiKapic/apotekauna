@@ -1,3 +1,6 @@
+import { confirmedCategoryFlags } from "../lib/product-categorization"
+import { Categorization } from "./Categorization"
+import { categoryIds, categoryLabel } from "../lib/category-tree"
 import { ThemeToggle } from "../components/ThemeToggle"
 import { CategoryIcon } from "../components/CategoryIcon"
 import { CollectionsEditor } from "./CollectionsEditor"
@@ -74,6 +77,7 @@ const currency = (amount: number) =>
   `${amount.toLocaleString("bs-BA", { minimumFractionDigits: 2 })} KM`
 
 const navigation = [
+  { id: "razvrstavanje", label: "Razvrstavanje", icon: FolderTree },
   { id: "akcija", label: "U Akciji", icon: Percent },
   { id: "popularno", label: "Popularno", icon: Star },
   { id: "produkti", label: "Produkti", icon: Package },
@@ -236,6 +240,7 @@ function Editor({
           image: text("image"),
           badge: text("badge"),
           description: text("description"),
+          reviewFlags: text("confirmCategory") === "on" || (text("category") && (!product || text("category") !== product.category)) ? confirmedCategoryFlags(product?.reviewFlags) : product?.reviewFlags,
         }
 
         if (
@@ -247,6 +252,8 @@ function Editor({
             "Za objavu odaberite kategoriju i unesite cijenu veću od 0.",
           )
 
+        if (!entry.category && product?.category) entry.reviewFlags = [...(entry.reviewFlags || []).filter(flag => !["category_manual","category_auto_v1","category_review"].includes(flag)), "category_review"]
+        if (text("confirmCategory") === "on" && !data.categories.some(c=>c.id===entry.category)) throw new Error("Prije potvrde odaberite kategoriju.")
         if (entry.image && !entry.image.startsWith("https://"))
           throw new Error("Slika mora koristiti HTTPS adresu.")
 
@@ -262,18 +269,21 @@ function Editor({
             (item) =>
               item.id !== id &&
               item.name.toLocaleLowerCase() ===
-                text("name").toLocaleLowerCase(),
+                text("name").toLocaleLowerCase() && (item.parentId || "") === text("parentId"),
           )
         )
           throw new Error("Kategorija s ovim nazivom već postoji.")
 
         const entry: Category = {
+          ...category,
           id,
           name: text("name"),
           description: text("description"),
           icon: text("icon"),
+          parentId: text("parentId") || undefined,
         }
 
+        if (entry.parentId && (!data.categories.some(c => c.id === entry.parentId) || categoryIds(data.categories, id).has(entry.parentId))) throw new Error("Odaberite ispravnu nadređenu kategoriju.")
         next = {
           ...data,
           categories: edit.entry
@@ -412,6 +422,7 @@ function Editor({
           )}
           {edit.kind === "produkti" && (
             <>
+              <Field label="Potvrda kategorije"><span className="flex items-start gap-3 text-sm"><input type="checkbox" name="confirmCategory" className="mt-1"/><span>Potvrđujem odabranu kategoriju. Automatsko razvrstavanje je ubuduće neće mijenjati.</span></span></Field>
               <Field label="Status">
                 <select
                   className={input}
@@ -445,6 +456,7 @@ function Editor({
           )}
           {edit.kind === "kategorije" && (
             <>
+              <Field label="Nadređena kategorija"><select className={input} name="parentId" defaultValue={category?.parentId || ''}><option value="">Glavna kategorija</option>{data.categories.filter(c => !categoryIds(data.categories, category?.id || '').has(c.id)).map(c => <option key={c.id} value={c.id}>{categoryLabel(data.categories, c.id)}</option>)}</select></Field>
               <Field label="Opis kategorije">
                 <textarea
                   className={input}
@@ -468,7 +480,7 @@ function Editor({
                   <option value="beauty">Njega · kap</option>
                   <option value="pill">Vitamini · kapsula</option>
                   <option value="baby">Mama i beba</option>
-                  <option value="sun">Sunce</option>
+                  <option value="sun">Sunce</option><option value="bone">Kosti i zglobovi</option><option value="shield">Zaštita</option><option value="energy">Vitalnost</option><option value="eye">Oči</option><option value="brain">Nervni sistem</option><option value="droplet">Kap</option><option value="plus">Ostalo</option><option value="gauge">Aparati i pomagala</option><option value="sport">Sport i rekreacija</option>
                 </select>
               </Field>
             </>
@@ -650,6 +662,7 @@ export function Admin() {
           "Kategorija sadrži produkte. Premjestite ili obrišite produkte prije brisanja kategorije.",
         )
 
+      if (section === "kategorije" && data.categories.some(c => c.parentId && deleting.includes(c.parentId) && !deleting.includes(c.id))) throw new Error("Kategorija sadrži potkategorije. Prvo ih premjestite ili uklonite.")
       await save({
         ...data,
         products:
@@ -678,16 +691,17 @@ export function Admin() {
     }
   }
 
+  const matchingCategoryIds = filter && filter !== "__none" && data ? categoryIds(data.categories, filter) : null
   const products = (data?.products || [])
     .filter((item) =>
       matchesProduct(
         item,
         query,
-        filter,
+        matchingCategoryIds ? "" : filter,
         imageFilter,
         statusFilter,
         reviewFilter,
-      ),
+      ) && (!matchingCategoryIds || matchingCategoryIds.has(item.category)),
     )
     .sort((first, second) =>
       sort === "name"
@@ -835,7 +849,7 @@ export function Admin() {
                   ? "Organizujte ponudu. Svaki produkt, na pravom mjestu."
                   : section === "kategorije"
                     ? "Jasne kategorije za jednostavnije pronalaženje proizvoda."
-                    : section === "akcija" || section === "popularno"
+                    : section === "razvrstavanje" ? "Provjerite prijedloge i potvrdite raspored proizvoda po kategorijama." : section === "akcija" || section === "popularno"
                       ? "Odaberite proizvode i uredite njihov prikaz na stranici."
                       : section === "clanci"
                         ? "Korisni savjeti i stručan sadržaj za vaše posjetioce."
@@ -845,7 +859,7 @@ export function Admin() {
             {current &&
               section !== "posta" &&
               section !== "akcija" &&
-              section !== "popularno" && (
+              section !== "popularno" && section !== "razvrstavanje" && (
                 <button
                   disabled={!data}
                   className={button}
@@ -904,6 +918,7 @@ export function Admin() {
                   save={saved}
                 />
               )}
+              {section === "razvrstavanje" && <Categorization data={data} save={saved} editProduct={product => setEdit({kind:"produkti",entry:product})} />}
               {section === "produkti" && (
                 <>
                   <div className="mb-7 grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -996,7 +1011,7 @@ export function Admin() {
                         <option value="__none">Bez kategorije</option>
                         {data.categories.map((item) => (
                           <option value={item.id} key={item.id}>
-                            {item.name}
+                            {categoryLabel(data.categories, item.id)}
                           </option>
                         ))}
                       </select>
@@ -1043,7 +1058,7 @@ export function Admin() {
                         className="rounded-lg border border-border bg-surface bg-panel-gradient px-3 py-2.5 text-xs"
                       >
                         <option value="">Svi podaci</option>
-                        <option value="review">Za provjeru</option>
+                        <option value="review">Za provjeru</option><option value="category">Kategorija za pregled</option><option value="regulatory">Provjeriti regulatorni status</option>
                       </select>
                       <p className="text-xs text-muted">
                         {products.length} rezultata · Bez slike znači da URL
@@ -1282,7 +1297,7 @@ export function Admin() {
                                 : `${data.products.filter((product) => product.category === item.id).length} produkata`}
                             </p>
                             <h2 className="text-base font-medium">
-                              {"name" in item ? item.name : item.title}
+                              {"name" in item ? categoryLabel(data.categories, item.id) : item.title}
                             </h2>
                             <p className="mt-3 line-clamp-2 text-xs leading-6 text-muted">
                               {"description" in item

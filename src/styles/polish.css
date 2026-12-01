@@ -1,6 +1,6 @@
 /* Shared interaction and spacing rhythm for the storefront and workspace. */
 @layer base {
-  html { scrollbar-gutter: stable; scroll-padding-top: 96px; }
+  html { scrollbar-gutter: stable; scroll-padding-top: 136px; }
   body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   button, input, select, textarea { font: inherit; }
   button:disabled { cursor: not-allowed; }
@@ -17,7 +17,7 @@
 :root[data-theme="dark"] .store-header {
   box-shadow: 0 6px 20px -6px #0008, 0 1px 0 #ffffff08;
 }
-.store-header > nav { max-height: calc(100dvh - 80px); overflow-y: auto; }
+.store-header > nav { max-height: calc(100dvh - 120px); overflow-y: auto; }
 .brand-lockup { text-decoration: none; }
 .product-card { box-shadow: 0 1px 2px #143c2b05; transition: border-color 180ms, box-shadow 180ms, transform 180ms; }
 .product-card > a { flex-shrink: 0; }
@@ -41,3 +41,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Persistent development status, inside the sticky header so it never covers navigation. */
+.development-notice { border-bottom: 1px solid #ead19a; background: #fff4d9; color: #62460c; }
+:root[data-theme="dark"] .development-notice { border-bottom-color: #6c552a; background: #352c1c; color: #f5d68f; }
