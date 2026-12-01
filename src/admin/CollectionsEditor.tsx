@@ -224,7 +224,7 @@ export function CollectionsEditor({
         </div>
         <button
           onClick={submit}
-          className="flex items-center gap-2 rounded-lg bg-brand px-4 py-3 text-xs text-brand-ink"
+          className="flex items-center gap-2 rounded-lg bg-brand bg-brand-gradient px-4 py-3 text-xs text-brand-ink"
         >
           <Save size={16} />
           {busy ? "Spremanje…" : "Sačuvaj promjene"}

@@ -64,7 +64,7 @@ type Entry = Product | Category | Advice
 type Edit = { kind: Exclude<Section, "posta">; entry?: Entry }
 
 const button =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-xs font-medium text-brand-ink transition hover:bg-brand-hover disabled:opacity-40"
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-brand bg-brand-gradient px-4 py-2.5 text-xs font-medium text-brand-ink transition hover:bg-brand-hover disabled:opacity-40"
 
 const input =
   "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand"
@@ -713,7 +713,7 @@ export function Admin() {
   return (
     <div className="min-h-screen bg-background text-brand-ink md:flex">
       <aside
-        className={`flex shrink-0 flex-col border-r border-border bg-background md:sticky md:top-0 md:h-screen ${
+        className={`flex shrink-0 flex-col border-r border-border bg-background bg-brand-wash md:sticky md:top-0 md:h-screen ${
           collapsed ? "md:w-[88px]" : "md:w-[242px]"
         }`}
       >
@@ -722,7 +722,7 @@ export function Admin() {
             collapsed ? "justify-center" : ""
           }`}
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand text-brand-ink">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand bg-brand-gradient text-brand-ink">
             <Leaf size={19} strokeWidth={1.5} />
           </span>
           {!collapsed && (
@@ -746,7 +746,7 @@ export function Admin() {
               className={() =>
                 `flex shrink-0 items-center gap-2 rounded-lg px-2 py-3.5 text-[11px] transition md:gap-3 md:px-4 md:text-xs ${
                   section === item.id
-                    ? "bg-brand-soft font-semibold text-brand-ink"
+                    ? "bg-brand-soft bg-brand-wash font-semibold text-brand-ink"
                     : "text-muted hover:bg-brand-tint"
                 }`
               }

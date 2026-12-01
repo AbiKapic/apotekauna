@@ -1,0 +1,24 @@
+/* The UNA logo's green-to-aqua blend, shared by both themes. */
+:root {
+  --brand-gradient: linear-gradient(110deg, var(--color-brand) 0%, #59c783 52%, var(--color-brand-aqua) 100%);
+  --brand-wash: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 15%, var(--color-surface)), color-mix(in srgb, var(--color-brand-aqua) 20%, var(--color-surface)));
+  --brand-hero-gradient: var(--brand-gradient);
+}
+@utility bg-brand-gradient {
+  background-image: var(--brand-gradient);
+}
+@utility bg-brand-wash {
+  background-image: var(--brand-wash);
+}
+.brand-hero {
+  background-image: var(--brand-hero-gradient);
+  --color-muted: #21412d;
+  --color-brand-strong: #143c2b;
+}
+:root[data-theme="dark"] .brand-hero {
+  --brand-hero-gradient: linear-gradient(110deg, #1d4125 0%, #1c4134 52%, #194649 100%);
+  --color-muted: #c5dccc;
+  --color-brand-strong: #a8e48e;
+}
+/* Keep strong brand buttons and discount labels readable in either theme. */
+:root[data-theme="dark"] .bg-brand-gradient.text-brand-ink { color: #143c2b; }

@@ -51,7 +51,7 @@ export function Pagination({
               <button
                 type="button"
                 className={`${button} ${
-                  n === page ? "bg-brand text-brand-ink" : ""
+                  n === page ? "bg-brand bg-brand-gradient text-brand-ink" : ""
                 }`}
                 aria-label={`Stranica ${n}`}
                 aria-current={n === page ? "page" : undefined}

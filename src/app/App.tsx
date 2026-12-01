@@ -82,7 +82,7 @@ const money = (value: number) =>
   `${value.toLocaleString("bs-BA", { minimumFractionDigits: 2 })} KM`
 
 const primary =
-  "inline-flex items-center justify-center gap-3 rounded-lg bg-brand px-6 py-3.5 text-sm font-medium text-brand-ink transition hover:bg-brand-hover"
+  "inline-flex items-center justify-center gap-3 rounded-lg bg-brand bg-brand-gradient px-6 py-3.5 text-sm font-medium text-brand-ink transition hover:bg-brand-hover"
 
 const wrap = "mx-auto max-w-[1240px] px-6 lg:px-10"
 
@@ -217,7 +217,7 @@ function Root() {
     <Store.Provider
       value={{ data, error, items, add, change, open: () => setCart(true) }}
     >
-      <div className="bg-brand-soft py-2.5 text-center text-[11px] tracking-[0.035em]">
+      <div className="bg-brand-soft bg-brand-wash py-2.5 text-center text-[11px] tracking-[0.035em]">
         Mala pažnja za vaše zdravlje.{" "}
         <span className="ml-2 font-semibold">
           Besplatna dostava iznad 60 KM.
@@ -283,7 +283,7 @@ function Root() {
       <main>
         <Outlet />
       </main>
-      <footer className="border-t border-border bg-brand-tint">
+      <footer className="border-t border-border bg-brand-tint bg-brand-wash">
         <div
           className={`${wrap} flex flex-col justify-between gap-8 py-12 md:flex-row`}
         >
@@ -460,7 +460,7 @@ function Categories({ full = false }: { full?: boolean }) {
           <Link
             key={category.id}
             to={`/kategorije/${category.id}`}
-            className="group flex items-center gap-3 rounded-lg border border-border bg-background px-4 py-5 transition hover:border-brand hover:bg-brand-tint"
+            className="group flex items-center gap-3 rounded-lg border border-border bg-background bg-brand-wash px-4 py-5 transition hover:border-brand hover:bg-brand-tint"
           >
             <Icon
               size={25}
@@ -499,7 +499,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
         </div>
         {(product.badge ||
           (product.oldPrice && product.oldPrice > product.price)) && (
-          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-12 place-items-center rounded-full bg-brand text-xs font-semibold text-brand-ink shadow-sm" : "absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 text-[10px] font-medium"}>
+          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-12 place-items-center rounded-full bg-brand bg-brand-gradient text-xs font-semibold text-brand-ink shadow-sm" : "absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 text-[10px] font-medium"}>
             {product.oldPrice && product.oldPrice > product.price
               ? `−${Math.round((1 - product.price / product.oldPrice) * 100)}%`
               : product.badge}
@@ -549,7 +549,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
 
 function Pharmacist() {
   return (
-    <section className="relative overflow-hidden rounded-xl border border-border bg-brand-tint p-8 lg:p-11">
+    <section className="relative overflow-hidden rounded-xl border border-border bg-brand-tint bg-brand-wash p-8 lg:p-11">
       <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.13em] text-muted">
         <MessageSquare size={15} />
         Stručna podrška
@@ -579,7 +579,7 @@ function Home() {
 
   return (
     <>
-      <section className="bg-brand-soft">
+      <section className="brand-hero bg-brand-soft">
         <div
           className={`${wrap} grid items-center gap-8 py-12 md:grid-cols-[1.05fr_1fr] md:py-14`}
         >
@@ -612,7 +612,7 @@ function Home() {
                 placeholder="Šta tražite danas?"
                 className="min-w-0 flex-1 bg-transparent text-xs outline-none"
               />
-              <button className="rounded-md bg-brand px-4 py-3 text-[11px] text-brand-ink">
+              <button className="rounded-md bg-brand bg-brand-gradient px-4 py-3 text-[11px] text-brand-ink">
                 Pretraži
               </button>
             </form>
