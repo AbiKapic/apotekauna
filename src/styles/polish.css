@@ -1,13 +1,23 @@
 /* Shared interaction and spacing rhythm for the storefront and workspace. */
 @layer base {
-  html { scrollbar-gutter: stable; }
+  html { scrollbar-gutter: stable; scroll-padding-top: 96px; }
   body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   button, input, select, textarea { font: inherit; }
   button:disabled { cursor: not-allowed; }
   :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select) { min-height: 44px; }
   :where(textarea) { line-height: 1.65; }
 }
-.store-header { position: relative; z-index: 20; }
+.store-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 4px 16px -6px #143c2b24, 0 1px 3px #143c2b0a;
+}
+:root[data-theme="dark"] .store-header {
+  box-shadow: 0 6px 20px -6px #0008, 0 1px 0 #ffffff08;
+}
+.store-header > nav { max-height: calc(100dvh - 80px); overflow-y: auto; }
 .brand-lockup { text-decoration: none; }
 .product-card { box-shadow: 0 1px 2px #143c2b05; transition: border-color 180ms, box-shadow 180ms, transform 180ms; }
 .product-card > a { flex-shrink: 0; }
