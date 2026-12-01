@@ -1,0 +1,9 @@
+.hero-carousel { touch-action: pan-y pinch-zoom; }
+.hero-carousel-slide { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 550ms ease, visibility 550ms; }
+.hero-carousel-slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+.carousel-control { display: grid; min-width: 44px; min-height: 44px; flex-shrink: 0; place-items: center; border-radius: 10px; color: #fff; transition: background-color 160ms; }
+.carousel-control:hover { background-color: #ffffff1f; }
+.hero-carousel :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.carousel-dot { width: 6px; height: 6px; border-radius: 999px; background: #ffffff80; transition: width 220ms, background-color 220ms; }
+.carousel-dot.is-active { width: 22px; background: var(--brand-gradient); }
+@media (prefers-reduced-motion: reduce) { .hero-carousel-slide, .carousel-dot, .carousel-control { transition: none; } }

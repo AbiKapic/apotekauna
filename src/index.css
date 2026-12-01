@@ -5,6 +5,7 @@
 @import "./styles/gradients.css";
 @import "./styles/fields.css";
 @import "./styles/polish.css";
+@import "./styles/carousel.css";
 
 @layer base {
   body { background-color: var(--color-background); background-image: var(--brand-page-gradient); color: var(--color-foreground); font-family: var(--font-sans); }

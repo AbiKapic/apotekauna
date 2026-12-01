@@ -12,3 +12,7 @@ Dark theme: use the persistent theme toggle in the lower-right corner; the initi
 
 The five prepared articles now initialize in the live catalog read path as well as the demo. Apply the latest products.sql when deploying to persist articleSeedVersion during admin saves, so intentionally deleted starter articles stay deleted. Existing article IDs and edits are preserved.
 
+
+## Homepage carousel
+
+The main image now cycles through three slides every 6.5 seconds. The first slide uses the existing catalog hero image. Edit campaign images, captions, and destinations in src/lib/hero-slides.ts. This is frontend campaign content; there is no new admin editor or SQL migration. Arrow keys, swipe gestures, arrows and slide selectors allow manual navigation. Hover pauses temporarily; keyboard focus or manual navigation stops autoplay until Play is selected. Hidden tabs and reduced-motion preferences disable automatic rotation.

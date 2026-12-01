@@ -1,3 +1,5 @@
+import { HeroCarousel } from "../components/HeroCarousel"
+import { getHeroSlides } from "../lib/hero-slides"
 import { Brand } from "../components/Brand"
 import { ThemeToggle } from "../components/ThemeToggle"
 import { readStorefrontCatalog } from "../lib/catalog"
@@ -623,28 +625,7 @@ function Home() {
               Njega, imunitet, vitamini i još mnogo toga.
             </p>
           </div>
-          <div className="relative h-[280px] overflow-hidden rounded-3xl border border-border sm:h-[340px] md:h-[410px]">
-            {data && (
-              <img
-                src={data.hero}
-                alt="Prirodna njega i pažljivo odabrani preparati"
-                className="h-full w-full object-cover"
-              />
-            )}
-            <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-lg border border-border bg-surface/90 p-4 backdrop-blur">
-              <div className="grid size-10 place-items-center rounded-full bg-brand-soft bg-brand-wash">
-                <Leaf size={20} strokeWidth={1.4} />
-              </div>
-              <div>
-                <p className="text-xs font-medium">
-                  Priroda i nauka. U ravnoteži.
-                </p>
-                <p className="mt-1 text-[10px] text-muted">
-                  Pažljivo odabrano za vaše potrebe.
-                </p>
-              </div>
-            </div>
-          </div>
+          {data ? <HeroCarousel slides={getHeroSlides(data)} /> : <div className="h-[360px] rounded-3xl border border-border bg-brand-wash sm:h-[390px] md:h-[440px]" role="status" aria-label="Učitavamo izdvojenu ponudu" />}
         </div>
       </section>
       <div className="border-b border-border">
