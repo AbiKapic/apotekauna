@@ -3,6 +3,9 @@
   color-scheme: dark;
   --color-background: #101d18;
   --color-surface: #192c23;
+  --color-field: #142a21;
+  --color-field-border: #476d5b;
+  --color-focus: #8fdb77;
   --color-foreground: #e5f1e9;
   --color-border: #345044;
   --color-brand-ink: #143c2b;
@@ -14,8 +17,8 @@
   --color-muted: #b1c7b9;
 }
 :root[data-theme="dark"] .bg-white { background-color: var(--color-surface); }
-:root[data-theme="dark"] [class~="bg-white/95"] { background-color: #192c23f2; }
-:root[data-theme="dark"] [class~="bg-white/70"] { background-color: #192c23b3; }
+:root[data-theme="dark"] [class~="bg-surface/95"] { background-color: #192c23f2; }
+:root[data-theme="dark"] [class~="bg-surface/70"] { background-color: #192c23b3; }
 :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { color: var(--color-foreground); }
 :root[data-theme="dark"] input::placeholder, :root[data-theme="dark"] textarea::placeholder { color: #9ab7a5; }
 /* Dark brand ink stays dark on the bright green buttons; ordinary labels follow the foreground. */

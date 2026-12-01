@@ -13,7 +13,11 @@
   --color-brand-aqua-soft: #e9f8f8;
   --color-background: #fbfdfc;
   --color-surface: #ffffff;
+  --color-field: #fbfefb;
+  --color-field-border: #bfdcc9;
+  --color-focus: #26751e;
   --color-foreground: #173c30;
-  --color-muted: #60736b;
+  --color-muted: #586b63;
   --color-border: #d9e8df;
 }
+

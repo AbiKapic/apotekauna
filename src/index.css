@@ -3,9 +3,10 @@
 @import "./styles/theme.css";
 @import "./styles/dark.css";
 @import "./styles/gradients.css";
+@import "./styles/fields.css";
 
 @layer base {
-  body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
+  body { background-color: var(--color-background); background-image: var(--brand-page-gradient); color: var(--color-foreground); font-family: var(--font-sans); }
   button, a { cursor: pointer; }
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--color-brand-strong); outline-offset: 4px; }
   ::selection { background: var(--color-brand-soft); color: var(--color-brand-ink); }

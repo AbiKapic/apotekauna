@@ -10,7 +10,7 @@ import {
 } from "lucide-react"
 import type { Catalog, Collection } from "./catalog"
 import { collectionsFor } from "../lib/collections"
-const field = "rounded-lg border border-border bg-white px-3 py-2 text-sm"
+const field = "rounded-lg border border-border bg-surface bg-panel-gradient px-3 py-2 text-sm"
 export function CollectionsEditor({
   data,
   kind,
@@ -70,7 +70,7 @@ export function CollectionsEditor({
     }
   }
   return (
-    <section className="rounded-xl border border-border bg-background p-6">
+    <section className="rounded-xl border border-border bg-background bg-panel-gradient p-6">
       <div className="mb-6 flex items-center gap-3">
         <Icon size={22} />
         <h2 className="text-lg">Uređivanje sekcije</h2>

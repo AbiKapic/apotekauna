@@ -1,0 +1,24 @@
+/* Shared form treatment for storefront filters, login and all admin editors. */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not(.bg-transparent), select, textarea) {
+  background-color: var(--color-field);
+  background-image: var(--brand-field-gradient);
+  border-color: var(--color-field-border);
+  color: var(--color-foreground);
+  caret-color: var(--color-brand-strong);
+}
+:where(input, textarea)::placeholder { color: var(--color-muted); opacity: 1; }
+:where(select) option, :where(select) optgroup { background: var(--color-surface); color: var(--color-foreground); }
+:where(input, select, textarea):focus-visible {
+  border-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+:where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--color-brand-strong); }
+:where(input, select, textarea):disabled { cursor: not-allowed; opacity: .6; }
+input:-webkit-autofill, textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-foreground);
+  box-shadow: 0 0 0 1000px var(--color-field) inset;
+}
+:root[data-theme="dark"] .bg-red-50 { background: #422924; }
+:root[data-theme="dark"] .text-red-700, :root[data-theme="dark"] .text-red-800 { color: #ffc3b5; }
+:root[data-theme="dark"] [class~="text-[#a46550]"], :root[data-theme="dark"] [class~="text-[#af9d8b]"], :root[data-theme="dark"] [class~="text-[#ad9e8f]"] { color: #e4b8a4; }

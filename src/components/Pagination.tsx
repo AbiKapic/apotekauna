@@ -34,7 +34,7 @@ export function Pagination({
         <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
-            className={button}
+            className={`${button} bg-surface bg-panel-gradient`}
             disabled={page === 1}
             aria-label="Prethodna stranica"
             onClick={() => onChange(page - 1)}
@@ -51,7 +51,7 @@ export function Pagination({
               <button
                 type="button"
                 className={`${button} ${
-                  n === page ? "bg-brand bg-brand-gradient text-brand-ink" : ""
+                  n === page ? "bg-brand bg-brand-gradient text-brand-ink" : "bg-surface bg-panel-gradient"
                 }`}
                 aria-label={`Stranica ${n}`}
                 aria-current={n === page ? "page" : undefined}
@@ -63,7 +63,7 @@ export function Pagination({
           ))}
           <button
             type="button"
-            className={button}
+            className={`${button} bg-surface bg-panel-gradient`}
             disabled={page === pages}
             aria-label="Sljedeća stranica"
             onClick={() => onChange(page + 1)}

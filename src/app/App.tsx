@@ -223,7 +223,7 @@ function Root() {
           Besplatna dostava iznad 60 KM.
         </span>
       </div>
-      <header className="border-b border-border bg-background">
+      <header className="border-b border-border bg-background bg-panel-gradient">
         <div
           className={`${wrap} flex h-[84px] items-center justify-between gap-6`}
         >
@@ -264,7 +264,7 @@ function Root() {
             >
               <ShoppingBag size={20} strokeWidth={1.6} />
               <span>Korpa</span>
-              <span className="grid size-5 place-items-center rounded-full bg-brand-soft text-[10px]">
+              <span className="grid size-5 place-items-center rounded-full bg-brand-soft bg-brand-wash text-[10px]">
                 {items.reduce((sum, item) => sum + item.quantity, 0)}
               </span>
             </button>
@@ -317,7 +317,7 @@ function Root() {
             role="dialog"
             aria-modal="true"
             aria-label="Vaša korpa"
-            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-background p-7 shadow-2xl"
+            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-background bg-panel-gradient p-7 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -488,7 +488,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
   const [added, setAdded] = useState(false)
 
   return (
-    <article className="product-card group h-full min-w-0 overflow-hidden rounded-xl border border-border bg-white">
+    <article className="product-card group h-full min-w-0 overflow-hidden rounded-xl border border-border bg-surface bg-panel-gradient">
       <Link to={`/proizvodi/${product.id}`} className="relative block">
         <div className={`${compact ? "h-[150px]" : "h-[235px]"} overflow-hidden bg-brand-tint`}>
           <ProductImage
@@ -499,7 +499,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
         </div>
         {(product.badge ||
           (product.oldPrice && product.oldPrice > product.price)) && (
-          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-12 place-items-center rounded-full bg-brand bg-brand-gradient text-xs font-semibold text-brand-ink shadow-sm" : "absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 text-[10px] font-medium"}>
+          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-12 place-items-center rounded-full bg-brand bg-brand-gradient text-xs font-semibold text-brand-ink shadow-sm" : "absolute left-3 top-3 rounded bg-surface/95 px-2.5 py-1 text-[10px] font-medium"}>
             {product.oldPrice && product.oldPrice > product.price
               ? `−${Math.round((1 - product.price / product.oldPrice) * 100)}%`
               : product.badge}
@@ -537,7 +537,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
 
               window.setTimeout(() => setAdded(false), 1600)
             }}
-            className="grid size-9 place-items-center rounded-lg bg-brand-soft text-brand-ink transition hover:bg-brand-soft"
+            className="grid size-9 place-items-center rounded-lg bg-brand-soft bg-brand-wash text-brand-ink transition hover:bg-brand-soft"
           >
             {added ? <Check size={18} /> : <Plus size={18} />}
           </button>
@@ -579,7 +579,7 @@ function Home() {
 
   return (
     <>
-      <section className="brand-hero bg-brand-soft">
+      <section className="brand-hero bg-brand-soft bg-brand-wash">
         <div
           className={`${wrap} grid items-center gap-8 py-12 md:grid-cols-[1.05fr_1fr] md:py-14`}
         >
@@ -601,7 +601,7 @@ function Home() {
             </p>
             <form
               action="/proizvodi"
-              className="mt-7 flex max-w-[405px] items-center gap-3 rounded-lg border border-border bg-white p-2"
+              className="mt-7 flex max-w-[405px] items-center gap-3 rounded-lg border border-border bg-surface bg-panel-gradient p-2"
             >
               <Search size={17} className="ml-2 text-muted" />
               <input
@@ -628,8 +628,8 @@ function Home() {
                 className="h-full w-full object-cover"
               />
             )}
-            <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-lg border border-white/60 bg-white/90 p-4 backdrop-blur">
-              <div className="grid size-10 place-items-center rounded-full bg-brand-soft">
+            <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-lg border border-border bg-surface/90 p-4 backdrop-blur">
+              <div className="grid size-10 place-items-center rounded-full bg-brand-soft bg-brand-wash">
                 <Leaf size={20} strokeWidth={1.4} />
               </div>
               <div>
@@ -925,7 +925,7 @@ function ProductsPage() {
     >
       <div className="mb-8 flex flex-wrap gap-3">
         <input
-          className="rounded-lg border border-border bg-white px-4 py-3 text-sm"
+          className="rounded-lg border border-border bg-surface bg-panel-gradient px-4 py-3 text-sm"
           aria-label="Pretraga proizvoda"
           placeholder="Pretražite proizvode…"
           value={query}
@@ -1072,7 +1072,7 @@ function AdvicePage() {
           <p className="whitespace-pre-line text-sm leading-8">
             {advice.content}
           </p>
-          <p className="mt-8 rounded-lg bg-brand-tint p-5 text-xs leading-6">
+          <p className="mt-8 rounded-lg bg-brand-tint bg-panel-gradient p-5 text-xs leading-6">
             Sadržaj je informativan i ne zamjenjuje savjet ljekara ili
             farmaceuta.
           </p>
