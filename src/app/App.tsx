@@ -219,7 +219,7 @@ function Root() {
     <Store.Provider
       value={{ data, error, items, add, change, open: () => setCart(true) }}
     >
-      <div className="announcement border-b border-border bg-brand-wash px-4 py-2.5 text-center text-xs tracking-[0.015em]">
+      <div className="announcement brand-banner border-b border-border px-4 py-2.5 text-center text-xs tracking-[0.015em]">
         Mala pažnja za vaše zdravlje.{" "}
         <span className="ml-2 font-semibold">
           Besplatna dostava iznad 60 KM.
@@ -286,7 +286,7 @@ function Root() {
       <main>
         <Outlet />
       </main>
-      <footer className="border-t border-border bg-brand-tint bg-brand-wash">
+      <footer className="brand-footer border-t border-border bg-brand-tint">
         <div
           className={`${wrap} flex flex-col justify-between gap-8 py-12 md:flex-row`}
         >
@@ -552,7 +552,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
 
 function Pharmacist() {
   return (
-    <section className="relative overflow-hidden rounded-xl border border-border bg-brand-tint bg-brand-wash p-8 lg:p-11">
+    <section className="brand-feature relative overflow-hidden rounded-xl border border-border bg-brand-tint p-8 lg:p-11">
       <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.13em] text-muted">
         <MessageSquare size={15} />
         Stručna podrška

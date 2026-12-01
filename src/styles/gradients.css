@@ -6,17 +6,38 @@
   --brand-panel-gradient: none;
   --brand-page-gradient: none;
   --brand-field-gradient: none;
-  --brand-hero-gradient: linear-gradient(115deg, #edf7e9 0%, #edf8f0 48%, #e6f6f6 100%);
+  --brand-hero-gradient: var(--brand-gradient);
+  --brand-feature-gradient: linear-gradient(110deg, #b3e59f 0%, #a6e4ce 52%, #a5e4e5 100%);
+  --brand-footer-gradient: linear-gradient(110deg, #def2d6 0%, #dbf0e6 52%, #d8f1f2 100%);
 }
 :root[data-theme="dark"] {
   --brand-wash: linear-gradient(110deg, #213324 0%, #203533 100%);
-  --brand-hero-gradient: linear-gradient(115deg, #182a1d 0%, #1a2b23 48%, #1a3031 100%);
+  --brand-hero-gradient: linear-gradient(110deg, #28522d 0%, #27533f 52%, #28575a 100%);
+  --brand-feature-gradient: linear-gradient(110deg, #244a2c 0%, #244c3c 52%, #245052 100%);
+  --brand-footer-gradient: linear-gradient(110deg, #1c3020 0%, #1d332a 52%, #1d3637 100%);
 }
 @utility bg-brand-gradient { background-image: var(--brand-gradient); }
 @utility bg-brand-wash { background-image: var(--brand-wash); }
 @utility bg-panel-gradient { background-image: var(--brand-panel-gradient); }
 @utility bg-page-gradient { background-image: var(--brand-page-gradient); }
-.brand-hero { background-image: var(--brand-hero-gradient); }
+.brand-hero {
+  background-image: var(--brand-hero-gradient);
+  --color-foreground: #143c2b;
+  --color-brand-strong: #143c2b;
+  --color-muted: #193f2c;
+}
+.brand-banner { background-image: var(--brand-gradient); color: #143c2b; border-color: transparent; }
+.brand-feature { background-image: var(--brand-feature-gradient); --color-muted: #30543e; }
+.brand-footer { background-image: var(--brand-footer-gradient); }
+:root[data-theme="dark"] .brand-hero {
+  --color-foreground: #eff8f2;
+  --color-brand-strong: #bcf0a8;
+  --color-muted: #d0e4d7;
+}
+:root[data-theme="dark"] .brand-feature { --color-muted: #c1d7c9; }
+/* The search surface stays neutral; its action retains the original logo colors. */
+.brand-hero form { border-color: color-mix(in srgb, #143c2b 18%, transparent); }
+:root[data-theme="dark"] .brand-hero form { border-color: #4a7460; }
 :root[data-theme="dark"] .bg-brand-gradient.text-brand-ink { color: #143c2b; }
 @media (hover: hover) {
   button.bg-brand-gradient:enabled:hover, a.bg-brand-gradient:hover { background-image: var(--brand-gradient-hover); }
