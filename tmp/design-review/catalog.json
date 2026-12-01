@@ -1,0 +1,212 @@
+{
+  "hero": "https://images.unsplash.com/photo-1739980213756-753aea153bb8?auto=format&fit=crop&w=1200&q=85",
+  "contact": {
+    "email": "info@example.com",
+    "phone": "+387 33 123 456",
+    "hours": "Pon–Pet, 08:00–16:00"
+  },
+  "categories": [
+    {
+      "id": "imunitet",
+      "name": "Imunitet",
+      "icon": "heart",
+      "description": "Podrška organizmu tokom cijele godine."
+    },
+    {
+      "id": "njega",
+      "name": "Njega i ljepota",
+      "icon": "beauty",
+      "description": "Svakodnevna njega kože i tijela."
+    },
+    {
+      "id": "vitamini",
+      "name": "Vitamini i minerali",
+      "icon": "pill",
+      "description": "Dodatna podrška vašim potrebama."
+    },
+    {
+      "id": "beba",
+      "name": "Mama i beba",
+      "icon": "baby",
+      "description": "Pažljiva njega za najmlađe."
+    },
+    {
+      "id": "prirodno",
+      "name": "Prirodno zdravlje",
+      "icon": "leaf",
+      "description": "Odabrani biljni proizvodi."
+    },
+    {
+      "id": "sunce",
+      "name": "Zaštita od sunca",
+      "icon": "sun",
+      "description": "Zaštita i njega svakoga dana."
+    }
+  ],
+  "products": [
+    {
+      "id": "magnezij",
+      "name": "Magnezij Direkt",
+      "brand": "Biolectra",
+      "category": "vitamini",
+      "price": 18.9,
+      "oldPrice": 22.5,
+      "badge": "−16%",
+      "description": "20 direkt vrećica",
+      "image": "https://images.unsplash.com/photo-1471864190281-a93c3070b6de?auto=format&fit=crop&w=600&q=85"
+    },
+    {
+      "id": "vitamin-d",
+      "name": "Vitamin D3 sprej",
+      "brand": "BetterYou",
+      "category": "imunitet",
+      "price": 24.9,
+      "badge": "Popularno",
+      "description": "Podrška imunitetu · 15 ml",
+      "image": "https://images.unsplash.com/photo-1608571702600-5a5419d31475?auto=format&fit=crop&w=600&q=85"
+    },
+    {
+      "id": "serum",
+      "name": "Hidratantni serum",
+      "brand": "Olival",
+      "category": "njega",
+      "price": 21.5,
+      "oldPrice": 27.9,
+      "badge": "−23%",
+      "description": "Intenzivna hidratacija · 30 ml",
+      "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=85"
+    },
+    {
+      "id": "ehinacea",
+      "name": "Biljne kapi Ehinacea",
+      "brand": "Herbalia",
+      "category": "prirodno",
+      "price": 14.9,
+      "badge": "Novo",
+      "description": "Biljni preparat · 50 ml",
+      "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=85"
+    },
+    {
+      "id": "vitamin-c-demo",
+      "name": "Vitamin C 1000 mg",
+      "brand": "Demo",
+      "category": "vitamini",
+      "price": 16.9,
+      "description": "Primjer proizvoda za prikaz ponude · 30 tableta",
+      "image": ""
+    },
+    {
+      "id": "krema-demo",
+      "name": "Hidratantna krema",
+      "brand": "Demo",
+      "category": "njega",
+      "price": 19.9,
+      "description": "Primjer proizvoda za prikaz ponude · 50 ml",
+      "image": ""
+    }
+  ],
+  "advice": [
+    {
+      "id": "imunitet",
+      "title": "Mali koraci za snažniji imunitet.",
+      "summary": "Navike koje podržavaju vaše zdravlje, u svako doba godine.",
+      "tag": "Svakodnevno zdravlje",
+      "image": "https://images.unsplash.com/photo-1565033624234-3fcd6717568a?auto=format&fit=crop&w=1200&q=85",
+      "content": "Raznovrsna prehrana, redovno kretanje i kvalitetan san temelj su brige o zdravlju. Uključite sezonsko voće i povrće, pijte dovoljno tečnosti i pronađite vrijeme za odmor.\n\nDodaci prehrani nisu zamjena za uravnoteženu prehranu. Prije korištenja proizvoda, posebno ako uzimate terapiju ili ste trudni, potražite savjet farmaceuta ili ljekara."
+    },
+    {
+      "id": "svakodnevna-rutina",
+      "title": "Mala rutina, više vremena za sebe.",
+      "tag": "Svakodnevna njega",
+      "summary": "Jednostavan pristup organizaciji proizvoda koje koristite svakog dana.",
+      "image": "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=1200&q=85",
+      "content": "Svakodnevna njega može biti prilika da usporite i odvojite nekoliko minuta za sebe. Za početak, pregledajte proizvode koje već imate i razmislite koji se uklapaju u vaše potrebe i navike.\n\nDržite proizvode koje redovno koristite na preglednom mjestu i pratite upute na ambalaži. Prije kupovine novog proizvoda pročitajte njegovu namjenu, način upotrebe i upozorenja.\n\nAko niste sigurni koji proizvod odabrati, pripremite pitanja za farmaceuta. Ovaj članak je primjer sadržaja za zdravstveni kutak i može se urediti kroz administraciju."
+    },
+    {
+      "id": "citanje-deklaracije",
+      "title": "Šta možete saznati s deklaracije proizvoda?",
+      "tag": "Vodič za kupovinu",
+      "summary": "Naziv, sastav, pakovanje i upute — detalji koje vrijedi pročitati prije odabira.",
+      "image": "https://images.unsplash.com/photo-1471864190281-a93c3070b6de?auto=format&fit=crop&w=1200&q=85",
+      "content": "Pri odabiru proizvoda odvojite trenutak za informacije na pakovanju. Slični nazivi ne znače nužno isti sastav, količinu ili namjenu.\n\nProvjerite kome je proizvod namijenjen, veličinu pakovanja, navedene sastojke i način upotrebe. Obratite pažnju i na upozorenja, rok upotrebe i uslove čuvanja koje je naveo proizvođač.\n\nAko vam neki izraz nije jasan, zabilježite ga i pitajte farmaceuta prije kupovine. Ovaj tekst služi kao primjer članka koji možete prilagoditi svojoj ponudi."
+    },
+    {
+      "id": "organizacija-kucne-apoteke",
+      "title": "Pregledna kućna apoteka u nekoliko koraka.",
+      "tag": "Organizacija doma",
+      "summary": "Napravite pregled onoga što već imate i lakše pronađite informacije na pakovanju.",
+      "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
+      "content": "Uredna evidencija proizvoda u domu olakšava pregled pakovanja i njihovih rokova upotrebe. Napravite spisak naziva i zabilježite gdje se svaki proizvod nalazi.\n\nSačuvajte originalnu ambalažu i priložene upute. Za mjesto i uslove čuvanja uvijek slijedite oznake konkretnog proizvoda.\n\nAko pronađete proizvod kojem je istekao rok ili ne možete pročitati naziv, pitajte lokalnu apoteku kako postupiti s njim. Primjer članka možete dopuniti svojim lokalnim informacijama kroz administraciju."
+    },
+    {
+      "id": "priprema-za-putovanje",
+      "title": "Priprema za put počinje dobrom listom.",
+      "tag": "Putovanja",
+      "summary": "Kako unaprijed organizovati pitanja, pakovanja i informacije za putovanje.",
+      "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=85",
+      "content": "Prije pakovanja napravite listu proizvoda koje inače koristite. Provjerite imate li dovoljno vremena za nabavku i jesu li upute i oznake na pakovanjima čitljive.\n\nPravila prenošenja proizvoda razlikuju se između odredišta i prijevoznika. Provjerite važeće službene informacije za svoje putovanje prije polaska.\n\nAko imate pitanja o čuvanju određenog proizvoda tokom puta, pokažite pakovanje farmaceutu. Ovaj članak je početni primjer sadržaja i može se prilagoditi sezoni i potrebama posjetilaca."
+    },
+    {
+      "id": "pitanja-za-farmaceuta",
+      "title": "Pripremite pitanja za razgovor s farmaceutom.",
+      "tag": "Savjet farmaceuta",
+      "summary": "Kratka bilješka može pomoći da tokom razgovora ne zaboravite ono što vas zanima.",
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85",
+      "content": "Prije posjete apoteci zapišite šta želite saznati. To može biti pitanje o pakovanju, sastavu, uputama ili razlici između proizvoda koje razmatrate.\n\nPonesite naziv ili fotografiju pakovanja proizvoda o kojem pitate. Ako razgovarate o svojoj terapiji ili dodacima prehrani, pripremite tačan spisak onoga što koristite kako bi farmaceut imao potrebne informacije.\n\nNa kraju razgovora provjerite jeste li razumjeli odgovor i slobodno tražite pojašnjenje. Ovaj primjer članka možete uređivati, proširiti ili ukloniti iz administracije."
+    }
+  ],
+  "collections": {
+    "sale": {
+      "title": "U Akciji",
+      "enabled": true,
+      "items": [
+        {
+          "productId": "magnezij",
+          "discount": 16
+        },
+        {
+          "productId": "vitamin-d",
+          "discount": 10
+        },
+        {
+          "productId": "serum",
+          "discount": 23
+        },
+        {
+          "productId": "ehinacea",
+          "discount": 15
+        },
+        {
+          "productId": "vitamin-c-demo",
+          "discount": 20
+        },
+        {
+          "productId": "krema-demo",
+          "discount": 15
+        }
+      ]
+    },
+    "popular": {
+      "title": "Popularno",
+      "enabled": true,
+      "items": [
+        {
+          "productId": "magnezij",
+          "discount": 0
+        },
+        {
+          "productId": "vitamin-d",
+          "discount": 0
+        },
+        {
+          "productId": "serum",
+          "discount": 0
+        },
+        {
+          "productId": "ehinacea",
+          "discount": 0
+        }
+      ]
+    }
+  }
+}

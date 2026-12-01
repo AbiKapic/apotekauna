@@ -1,0 +1,33 @@
+/* Shared interaction and spacing rhythm for the storefront and workspace. */
+@layer base {
+  html { scrollbar-gutter: stable; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  button, input, select, textarea { font: inherit; }
+  button:disabled { cursor: not-allowed; }
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select) { min-height: 44px; }
+  :where(textarea) { line-height: 1.65; }
+}
+.store-header { position: relative; z-index: 20; }
+.brand-lockup { text-decoration: none; }
+.product-card { box-shadow: 0 1px 2px #143c2b05; transition: border-color 180ms, box-shadow 180ms, transform 180ms; }
+.product-card > a { flex-shrink: 0; }
+.product-card img { mix-blend-mode: multiply; }
+:root[data-theme="dark"] .product-card img { mix-blend-mode: normal; }
+.product-rail { scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+.product-rail > * { scroll-snap-align: start; }
+.article-card img { transition: transform 300ms; }
+:where(form):focus-within { border-color: var(--color-field-border); }
+@media (hover: hover) {
+  .product-card:hover { border-color: color-mix(in srgb, var(--color-brand) 45%, var(--color-border)); box-shadow: 0 8px 24px #143c2b0a; transform: translateY(-2px); }
+  .category-card:hover { box-shadow: 0 3px 12px #143c2b08; }
+}
+@media (max-width: 380px) {
+  .brand-lockup { gap: 6px; }
+  .brand-lockup > span:last-child > span:first-child { font-size: 16px; }
+  .brand-lockup > span:last-child > span:last-child { font-size: 8px; }
+  .brand-lockup > span:first-child { width: 30px; height: 34px; }
+  .store-header .theme-toggle { width: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

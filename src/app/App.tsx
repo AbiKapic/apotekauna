@@ -1,3 +1,5 @@
+import { Brand } from "../components/Brand"
+import { ThemeToggle } from "../components/ThemeToggle"
 import { readStorefrontCatalog } from "../lib/catalog"
 
 import { ProductImage } from "../components/ProductImage"
@@ -217,25 +219,26 @@ function Root() {
     <Store.Provider
       value={{ data, error, items, add, change, open: () => setCart(true) }}
     >
-      <div className="bg-brand-soft bg-brand-wash py-2.5 text-center text-[11px] tracking-[0.035em]">
+      <div className="announcement border-b border-border bg-brand-wash px-4 py-2.5 text-center text-xs tracking-[0.015em]">
         Mala pažnja za vaše zdravlje.{" "}
         <span className="ml-2 font-semibold">
           Besplatna dostava iznad 60 KM.
         </span>
       </div>
-      <header className="border-b border-border bg-background bg-panel-gradient">
+      <header className="store-header border-b border-border bg-surface">
         <div
-          className={`${wrap} flex h-[84px] items-center justify-between gap-6`}
+          className={`${wrap} flex h-20 items-center justify-between gap-3 lg:gap-5`}
         >
           <button
-            className="md:hidden"
+            className="grid size-11 place-items-center rounded-xl border border-border lg:hidden"
             onClick={() => setMenu(!menu)}
             aria-label="Otvori navigaciju"
             aria-expanded={menu}
           >
             <Menu size={22} />
           </button>
-          <nav className="hidden h-full items-center gap-5 md:flex">
+          <Brand />
+          <nav className="hidden h-full items-center gap-4 lg:flex">
             {links.map(([href, label]) => (
               <NavLink
                 end={href === "/"}
@@ -253,17 +256,17 @@ function Root() {
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-3 lg:gap-6">
-            <Link to="/proizvodi" aria-label="Pretraži proizvode">
+          <div className="ml-auto flex items-center gap-2 lg:gap-3">
+            <Link to="/proizvodi" aria-label="Pretraži proizvode" className="hidden size-11 items-center justify-center rounded-xl border border-border text-muted hover:text-foreground sm:flex">
               <Search size={20} strokeWidth={1.6} />
             </Link>
-            <span className="h-6 w-px bg-border" />
+            <ThemeToggle />
             <button
               onClick={() => setCart(true)}
-              className="flex items-center gap-2.5 text-xs"
+              className="flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-sm font-medium"
             >
               <ShoppingBag size={20} strokeWidth={1.6} />
-              <span>Korpa</span>
+              <span className="hidden sm:inline">Korpa</span>
               <span className="grid size-5 place-items-center rounded-full bg-brand-soft bg-brand-wash text-[10px]">
                 {items.reduce((sum, item) => sum + item.quantity, 0)}
               </span>
@@ -271,9 +274,9 @@ function Root() {
           </div>
         </div>
         {menu && (
-          <nav className="flex flex-wrap gap-5 border-t border-border p-6 md:hidden">
+          <nav className="grid grid-cols-2 gap-2 border-t border-border p-4 lg:hidden">
             {links.map(([href, label]) => (
-              <Link key={href} to={href} onClick={() => setMenu(false)}>
+              <Link className="rounded-lg px-4 py-3 text-sm hover:bg-brand-soft" key={href} to={href} onClick={() => setMenu(false)}>
                 {label}
               </Link>
             ))}
@@ -434,7 +437,7 @@ function Heading({
       {link && (
         <Link
           to={to!}
-          className="hidden items-center gap-3 text-xs font-medium sm:flex"
+          className="inline-flex shrink-0 items-center gap-2 rounded-lg py-2 text-xs font-semibold text-brand-strong hover:underline sm:text-sm"
         >
           {link}
           <ArrowRight size={16} />
@@ -460,7 +463,7 @@ function Categories({ full = false }: { full?: boolean }) {
           <Link
             key={category.id}
             to={`/kategorije/${category.id}`}
-            className="group flex items-center gap-3 rounded-lg border border-border bg-background bg-brand-wash px-4 py-5 transition hover:border-brand hover:bg-brand-tint"
+            className="category-card group flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-5 transition hover:border-brand hover:bg-brand-tint"
           >
             <Icon
               size={25}
@@ -468,7 +471,7 @@ function Categories({ full = false }: { full?: boolean }) {
               className="shrink-0 text-brand-strong"
             />
             <div>
-              <h3 className="text-[12px] font-medium">{category.name}</h3>
+              <h3 className="text-[13px] font-medium">{category.name}</h3>
               {full && (
                 <p className="mt-2 text-xs text-muted">
                   {category.description}
@@ -488,36 +491,36 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
   const [added, setAdded] = useState(false)
 
   return (
-    <article className="product-card group h-full min-w-0 overflow-hidden rounded-xl border border-border bg-surface bg-panel-gradient">
+    <article className="product-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface">
       <Link to={`/proizvodi/${product.id}`} className="relative block">
-        <div className={`${compact ? "h-[150px]" : "h-[235px]"} overflow-hidden bg-brand-tint`}>
+        <div className={`${compact ? "h-[170px]" : "h-[235px]"} overflow-hidden bg-brand-tint`}>
           <ProductImage
             src={product.image}
             alt={product.name}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-contain p-5 transition duration-300 group-hover:scale-[1.03]"
           />
         </div>
         {(product.badge ||
           (product.oldPrice && product.oldPrice > product.price)) && (
-          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-12 place-items-center rounded-full bg-brand bg-brand-gradient text-xs font-semibold text-brand-ink shadow-sm" : "absolute left-3 top-3 rounded bg-surface/95 px-2.5 py-1 text-[10px] font-medium"}>
+          <span className={product.oldPrice && product.oldPrice > product.price ? "discount-badge absolute left-3 top-3 grid size-11 place-items-center rounded-full bg-brand bg-brand-gradient text-xs font-semibold text-brand-ink shadow-sm" : "absolute left-3 top-3 rounded bg-surface/95 px-2.5 py-1 text-[10px] font-medium"}>
             {product.oldPrice && product.oldPrice > product.price
               ? `−${Math.round((1 - product.price / product.oldPrice) * 100)}%`
               : product.badge}
           </span>
         )}
       </Link>
-      <div className={compact ? "p-3" : "p-5"}>
-        <p className="text-[9px] uppercase tracking-[0.14em] text-muted">
+      <div className={`${compact ? "p-4" : "p-5"} flex flex-1 flex-col`}>
+        <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-muted">
           {product.brand}
         </p>
         <Link
           to={`/proizvodi/${product.id}`}
-          className="mt-2 block min-h-10 line-clamp-2 text-sm font-medium"
+          className="mt-2 line-clamp-2 min-h-10 text-sm font-medium leading-5"
         >
           {product.name}
         </Link>
         {!compact && <p className="mt-1 text-[11px] text-muted">{product.description}</p>}
-        <div className="mt-4 flex items-end justify-between gap-1">
+        <div className="mt-auto flex items-end justify-between gap-2 pt-5">
           <div>
             <span className="block text-base font-semibold tabular-nums">
               {money(product.price)}
@@ -537,7 +540,7 @@ function ProductCard({ product, compact = false }: { product: Product; compact?:
 
               window.setTimeout(() => setAdded(false), 1600)
             }}
-            className="grid size-9 place-items-center rounded-lg bg-brand-soft bg-brand-wash text-brand-ink transition hover:bg-brand-soft"
+            className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-brand-soft text-brand-strong transition hover:border-brand hover:bg-brand-wash"
           >
             {added ? <Check size={18} /> : <Plus size={18} />}
           </button>
@@ -579,29 +582,29 @@ function Home() {
 
   return (
     <>
-      <section className="brand-hero bg-brand-soft bg-brand-wash">
+      <section className="brand-hero border-b border-border">
         <div
-          className={`${wrap} grid items-center gap-8 py-12 md:grid-cols-[1.05fr_1fr] md:py-14`}
+          className={`${wrap} grid items-center gap-10 py-10 md:grid-cols-[1.05fr_1fr] md:py-16 lg:gap-16`}
         >
           <div className="py-4">
             <p className="mb-6 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-brand-strong">
               <span className="h-px w-6 bg-brand-aqua" />
               Za zdraviji svaki dan
             </p>
-            <h1 className="max-w-lg text-[42px] font-medium leading-[1.14] tracking-[-0.015em] lg:text-[54px]">
+            <h1 className="max-w-lg text-[40px] font-semibold leading-[1.12] tracking-[-0.035em] sm:text-[48px] lg:text-[56px]">
               Vaše zdravlje.
               <br />
               Naša <span className="text-brand-strong">svakodnevna</span>
               <br />
               <span className="text-brand-strong">briga.</span>
             </h1>
-            <p className="mt-6 max-w-sm text-[13px] leading-6 text-muted">
+            <p className="mt-6 max-w-md text-[15px] leading-7 text-muted">
               Provjereni proizvodi, stručni savjeti i pažnja koju zaslužujete.
               Za male izbore koji čine veliku razliku.
             </p>
             <form
               action="/proizvodi"
-              className="mt-7 flex max-w-[405px] items-center gap-3 rounded-lg border border-border bg-surface bg-panel-gradient p-2"
+              className="mt-7 flex max-w-[405px] items-center gap-3 rounded-xl border border-border bg-surface p-2 shadow-sm"
             >
               <Search size={17} className="ml-2 text-muted" />
               <input
@@ -610,9 +613,9 @@ function Home() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Šta tražite danas?"
-                className="min-w-0 flex-1 bg-transparent text-xs outline-none"
+                className="min-h-11 min-w-0 flex-1 bg-transparent text-sm outline-none"
               />
-              <button className="rounded-md bg-brand bg-brand-gradient px-4 py-3 text-[11px] text-brand-ink">
+              <button className="min-h-11 rounded-lg bg-brand bg-brand-gradient px-4 py-3 text-sm font-semibold text-brand-ink">
                 Pretraži
               </button>
             </form>
@@ -620,7 +623,7 @@ function Home() {
               Njega, imunitet, vitamini i još mnogo toga.
             </p>
           </div>
-          <div className="relative h-[390px] overflow-hidden rounded-t-[100px] rounded-b-xl md:h-[410px]">
+          <div className="relative h-[280px] overflow-hidden rounded-3xl border border-border sm:h-[340px] md:h-[410px]">
             {data && (
               <img
                 src={data.hero}
@@ -746,7 +749,7 @@ function CollectionSection({
         link={full ? undefined : "Pogledajte sve"}
         to={kind === "sale" ? "/akcija" : "/popularno"}
       />
-      <div className={full ? "grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6" : "grid auto-cols-[170px] grid-flow-col gap-4 overflow-x-auto pb-3 sm:auto-cols-[190px] lg:auto-cols-fr"}>
+      <div className={full ? "grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6" : "product-rail grid auto-cols-[190px] grid-flow-col gap-4 overflow-x-auto pb-4 sm:auto-cols-[205px] lg:auto-cols-fr"}>
         {pagination.items.map((product) => (
           <ProductCard key={product.id} product={product} compact />
         ))}
@@ -776,7 +779,7 @@ function ArticleList() {
     <>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {pagination.items.map((item) => (
-          <AdviceCard key={item.id} advice={item} />
+          <AdviceCard key={item.id} advice={item} compact />
         ))}
       </div>
       {!data?.advice.length && (
@@ -798,11 +801,11 @@ function ArticleList() {
     </>
   )
 }
-function AdviceCard({ advice }: { advice: Advice }) {
+function AdviceCard({ advice, compact = false }: { advice: Advice; compact?: boolean }) {
   return (
     <Link
       to={`/clanci/${advice.id}`}
-      className="group relative flex min-h-[350px] overflow-hidden rounded-xl"
+      className={`article-card group relative flex overflow-hidden rounded-2xl bg-brand-ink ${compact ? "min-h-[300px]" : "min-h-[350px]"}`}
     >
       <img
         src={advice.image}
@@ -810,11 +813,11 @@ function AdviceCard({ advice }: { advice: Advice }) {
         className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-brand-ink/95 to-brand-ink/20" />
-      <div className="relative flex max-w-[360px] flex-col justify-end p-9 text-white">
+      <div className={`relative flex flex-col justify-end text-white ${compact ? "p-6" : "max-w-[440px] p-8 lg:p-9"}`}>
         <p className="text-[9px] uppercase tracking-[0.17em] text-brand-soft">
           Zdravstveni kutak · {advice.tag}
         </p>
-        <h2 className="mt-5 text-[30px] font-medium leading-[1.2]">
+        <h2 className={`${compact ? "mt-4 text-[23px]" : "mt-5 text-[30px]"} font-semibold leading-[1.2] tracking-[-.02em]`}>
           {advice.title}
         </h2>
         <p className="mt-3 text-xs leading-6 text-white/70">{advice.summary}</p>

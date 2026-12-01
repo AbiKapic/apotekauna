@@ -1,36 +1,23 @@
-/* The same UNA green-to-aqua direction at different strengths. */
+/* Brand accents carry the logo blend; everyday surfaces remain neutral. */
 :root {
-  --brand-gradient: linear-gradient(110deg, var(--color-brand) 0%, #59c783 52%, var(--color-brand-aqua) 100%);
-  --brand-gradient-hover: linear-gradient(110deg, #6ac94d 0%, #6bce96 52%, #7bd5d6 100%);
-  --brand-wash: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 15%, var(--color-surface)), color-mix(in srgb, var(--color-brand-aqua) 20%, var(--color-surface)));
-  --brand-panel-gradient: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 5%, var(--color-surface)), color-mix(in srgb, var(--color-brand-aqua) 8%, var(--color-surface)));
-  --brand-page-gradient: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 5%, var(--color-background)), color-mix(in srgb, var(--color-brand-aqua) 8%, var(--color-background)));
-  --brand-field-gradient: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 3%, var(--color-field)), color-mix(in srgb, var(--color-brand-aqua) 6%, var(--color-field)));
-  --brand-hero-gradient: var(--brand-gradient);
+  --brand-gradient: linear-gradient(110deg, #57c036 0%, #59c783 52%, #5ec9ca 100%);
+  --brand-gradient-hover: linear-gradient(110deg, #69cb4d 0%, #6bce96 52%, #79d4d5 100%);
+  --brand-wash: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 6%, var(--color-surface)), color-mix(in srgb, var(--color-brand-aqua) 9%, var(--color-surface)));
+  --brand-panel-gradient: none;
+  --brand-page-gradient: none;
+  --brand-field-gradient: none;
+  --brand-hero-gradient: linear-gradient(115deg, #edf7e9 0%, #edf8f0 48%, #e6f6f6 100%);
 }
 :root[data-theme="dark"] {
-  --brand-wash: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 20%, var(--color-surface)), color-mix(in srgb, var(--color-brand-aqua) 23%, var(--color-surface)));
-  --brand-panel-gradient: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 9%, var(--color-surface)), color-mix(in srgb, var(--color-brand-aqua) 13%, var(--color-surface)));
-  --brand-page-gradient: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 6%, var(--color-background)), color-mix(in srgb, var(--color-brand-aqua) 10%, var(--color-background)));
-  --brand-field-gradient: linear-gradient(110deg, color-mix(in srgb, var(--color-brand) 5%, var(--color-field)), color-mix(in srgb, var(--color-brand-aqua) 8%, var(--color-field)));
+  --brand-wash: linear-gradient(110deg, #213324 0%, #203533 100%);
+  --brand-hero-gradient: linear-gradient(115deg, #182a1d 0%, #1a2b23 48%, #1a3031 100%);
 }
 @utility bg-brand-gradient { background-image: var(--brand-gradient); }
 @utility bg-brand-wash { background-image: var(--brand-wash); }
 @utility bg-panel-gradient { background-image: var(--brand-panel-gradient); }
 @utility bg-page-gradient { background-image: var(--brand-page-gradient); }
-.brand-hero {
-  background-image: var(--brand-hero-gradient);
-  --color-muted: #21412d;
-  --color-brand-strong: #143c2b;
-}
-:root[data-theme="dark"] .brand-hero {
-  --brand-hero-gradient: linear-gradient(110deg, #244f2b 0%, #22523f 52%, #205659 100%);
-  --color-muted: #d1e6d9;
-  --color-brand-strong: #b5eea0;
-}
-/* Brand actions keep dark ink on the original bright logo gradient. */
+.brand-hero { background-image: var(--brand-hero-gradient); }
 :root[data-theme="dark"] .bg-brand-gradient.text-brand-ink { color: #143c2b; }
 @media (hover: hover) {
   button.bg-brand-gradient:enabled:hover, a.bg-brand-gradient:hover { background-image: var(--brand-gradient-hover); }
-  a.bg-brand-wash:hover, button.bg-panel-gradient:enabled:hover { background-image: var(--brand-wash); }
 }

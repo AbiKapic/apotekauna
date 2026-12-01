@@ -1,24 +1,24 @@
 /* UNA green + aqua on a deep green-neutral foundation. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-background: #101d18;
-  --color-surface: #192c23;
-  --color-field: #142a21;
-  --color-field-border: #476d5b;
+  --color-background: #111916;
+  --color-surface: #19231e;
+  --color-field: #151f19;
+  --color-field-border: #3f5548;
   --color-focus: #8fdb77;
   --color-foreground: #e5f1e9;
-  --color-border: #345044;
+  --color-border: #304138;
   --color-brand-ink: #143c2b;
   --color-brand-strong: #8fdb77;
   --color-brand-secondary: #80d5d6;
   --color-brand-soft: #233c29;
   --color-brand-tint: #172b20;
   --color-brand-aqua-soft: #193735;
-  --color-muted: #b1c7b9;
+  --color-muted: #a6b9ac;
 }
 :root[data-theme="dark"] .bg-white { background-color: var(--color-surface); }
-:root[data-theme="dark"] [class~="bg-surface/95"] { background-color: #192c23f2; }
-:root[data-theme="dark"] [class~="bg-surface/70"] { background-color: #192c23b3; }
+:root[data-theme="dark"] [class~="bg-surface/95"] { background-color: #19231ef2; }
+:root[data-theme="dark"] [class~="bg-surface/70"] { background-color: #19231eb3; }
 :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { color: var(--color-foreground); }
 :root[data-theme="dark"] input::placeholder, :root[data-theme="dark"] textarea::placeholder { color: #9ab7a5; }
 /* Dark brand ink stays dark on the bright green buttons; ordinary labels follow the foreground. */

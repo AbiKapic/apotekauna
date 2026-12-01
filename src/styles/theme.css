@@ -11,13 +11,13 @@
   --color-brand-soft: #edf9e9;
   --color-brand-tint: #f5fbf3;
   --color-brand-aqua-soft: #e9f8f8;
-  --color-background: #fbfdfc;
+  --color-background: #f8faf9;
   --color-surface: #ffffff;
-  --color-field: #fbfefb;
-  --color-field-border: #bfdcc9;
+  --color-field: #ffffff;
+  --color-field-border: #d3ded7;
   --color-focus: #26751e;
   --color-foreground: #173c30;
   --color-muted: #586b63;
-  --color-border: #d9e8df;
+  --color-border: #dfe7e2;
 }
 

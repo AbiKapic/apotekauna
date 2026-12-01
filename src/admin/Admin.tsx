@@ -1,3 +1,4 @@
+import { ThemeToggle } from "../components/ThemeToggle"
 import { CategoryIcon } from "../components/CategoryIcon"
 import { CollectionsEditor } from "./CollectionsEditor"
 import { Percent, Star } from "lucide-react"
@@ -316,7 +317,7 @@ function Editor({
       <form onSubmit={submit}>
         <div className="flex items-center justify-between border-b border-border px-7 py-5">
           <div>
-            <p className="mb-1 text-[10px] uppercase tracking-[0.14em] text-muted">
+            <p className="mb-1 text-xs uppercase tracking-[0.14em] text-muted">
               Upravljanje sadržajem
             </p>
             <h2 className="text-xl font-medium">{title}</h2>
@@ -528,7 +529,7 @@ function Editor({
                 onChange={(event) => setImage(event.target.value)}
                 placeholder="https://…"
               />
-              <span className="mt-2 block text-[11px] text-muted">
+              <span className="mt-2 block text-[13px] text-muted">
                 Koristite URL fotografije iz vašeg sistema za datoteke.
               </span>
               {image.startsWith("https://") && (
@@ -548,7 +549,7 @@ function Editor({
               {error}
             </p>
           )}
-          <div className="flex items-center gap-2 rounded-lg bg-brand-tint bg-panel-gradient p-3 text-[11px] text-muted">
+          <div className="flex items-center gap-2 rounded-lg bg-brand-tint bg-panel-gradient p-3 text-[13px] text-muted">
             <CheckCircle2 size={16} />
             Nacrti ostaju u adminu. Samo objavljeni proizvodi prikazuju se na
             stranici.
@@ -711,7 +712,7 @@ export function Admin() {
     )
 
   return (
-    <div className="min-h-screen bg-background bg-page-gradient text-brand-ink md:flex">
+    <div className="admin-shell min-h-screen bg-background text-brand-ink md:flex">
       <aside
         className={`flex shrink-0 flex-col border-r border-border bg-background bg-brand-wash md:sticky md:top-0 md:h-screen ${
           collapsed ? "md:w-[88px]" : "md:w-[242px]"
@@ -728,12 +729,12 @@ export function Admin() {
           {!collapsed && (
             <div>
               <p className="text-sm font-semibold">Administracija</p>
-              <p className="mt-1 text-[10px] text-muted">APOTEKA UNA</p>
+              <p className="mt-1 text-xs text-muted">APOTEKA UNA</p>
             </div>
           )}
         </div>
         {!collapsed && (
-          <p className="px-7 pb-3 pt-3 text-[9px] font-medium uppercase tracking-[0.16em] text-muted">
+          <p className="px-7 pb-3 pt-3 text-[13px] font-medium uppercase tracking-[0.16em] text-muted">
             Radni prostor
           </p>
         )}
@@ -744,7 +745,7 @@ export function Admin() {
               to={`/admin/${item.id}`}
               key={item.id}
               className={() =>
-                `flex shrink-0 items-center gap-2 rounded-lg px-2 py-3.5 text-[11px] transition md:gap-3 md:px-4 md:text-xs ${
+                `flex shrink-0 items-center gap-2 rounded-lg px-2 py-3.5 text-[13px] transition md:gap-3 md:px-4 md:text-xs ${
                   section === item.id
                     ? "bg-brand-soft bg-brand-wash font-semibold text-brand-ink"
                     : "text-muted hover:bg-brand-tint"
@@ -772,12 +773,12 @@ export function Admin() {
                 <CircleHelp size={16} className="text-muted" />
               </span>
               <p className="mt-3 text-xs font-medium">Sve na jednom mjestu.</p>
-              <p className="mt-2 text-[10px] leading-5 text-muted">
+              <p className="mt-2 text-xs leading-5 text-muted">
                 Vaša ponuda i sadržaj, uvijek pod kontrolom.
               </p>
               <StorefrontLink
                 to="/"
-                className="mt-4 flex items-center gap-2 text-[10px] font-medium"
+                className="mt-4 flex items-center gap-2 text-xs font-medium"
               >
                 Pogledaj web stranicu
                 <ArrowUpRight size={13} />
@@ -787,7 +788,7 @@ export function Admin() {
           <button
             aria-label="Promijeni širinu navigacije"
             onClick={() => setCollapsed(!collapsed)}
-            className="flex w-full items-center gap-3 border-t border-border px-3 pt-5 text-[11px] text-muted"
+            className="flex w-full items-center gap-3 border-t border-border px-3 pt-5 text-[13px] text-muted"
           >
             <PanelLeftClose size={17} />
             {!collapsed && "Sažmi navigaciju"}
@@ -796,21 +797,22 @@ export function Admin() {
       </aside>
       <div className="min-w-0 flex-1">
         <header className="flex h-[78px] items-center justify-between gap-4 border-b border-border bg-background bg-panel-gradient px-6 lg:px-9">
-          <div className="flex items-center gap-2 text-[11px] text-muted">
+          <div className="flex items-center gap-2 text-[13px] text-muted">
             <span>Radni prostor</span>
             <ChevronRight size={13} />
             <span className="text-brand-ink">
               {current?.label || "Stranica"}
             </span>
           </div>
-          <div className="flex items-center gap-5">
-            <span className="hidden items-center gap-1.5 text-[10px] text-muted sm:flex">
+          <div className="flex items-center gap-3">
+            <span className="hidden items-center gap-1.5 text-xs text-muted sm:flex">
               <span className="size-1.5 rounded-full bg-brand" />
               {remoteCatalog ? "API povezan" : "Demo prostor"}
             </span>
+            <ThemeToggle />
             <StorefrontLink
               to="/"
-              className="flex items-center gap-2 rounded-lg border border-border bg-surface bg-panel-gradient px-3 py-2 text-[11px]"
+              className="flex items-center gap-2 rounded-lg border border-border bg-surface bg-panel-gradient px-3 py-2 text-[13px]"
             >
               Otvori stranicu
               <ArrowUpRight size={14} />
@@ -859,7 +861,7 @@ export function Admin() {
               )}
           </div>
           {!remoteCatalog && (
-            <div className="mb-6 flex items-start gap-2 rounded-lg border border-border bg-brand-tint bg-panel-gradient px-4 py-3 text-[10px] leading-5 text-muted">
+            <div className="mb-6 flex items-start gap-2 rounded-lg border border-border bg-brand-tint bg-panel-gradient px-4 py-3 text-xs leading-5 text-muted">
               <ShieldCheck size={15} className="mt-0.5 shrink-0" />
               <span>
                 Demo administracija · Promjene se čuvaju samo u ovom
@@ -937,10 +939,10 @@ export function Admin() {
                     ].map((stat) => (
                       <div
                         key={stat.label}
-                        className="rounded-xl border border-border bg-background bg-panel-gradient px-5 py-5"
+                        className="rounded-xl border border-border bg-surface px-5 py-5"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-[10px] text-muted">
+                          <p className="text-xs text-muted">
                             {stat.label}
                           </p>
                           <stat.icon
@@ -962,12 +964,12 @@ export function Admin() {
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-5">
                       <div className="flex items-center gap-3">
                         <h2 className="text-sm font-medium">Svi produkti</h2>
-                        <span className="rounded-full bg-brand-soft bg-brand-wash px-2 py-0.5 text-[10px] text-muted">
+                        <span className="rounded-full bg-brand-soft bg-brand-wash px-2 py-0.5 text-xs text-muted">
                           {data.products.length}
                         </span>
                       </div>
                       <div className="flex gap-4">
-                        <span className="hidden items-center gap-1.5 text-[10px] text-muted sm:flex">
+                        <span className="hidden items-center gap-1.5 text-xs text-muted sm:flex">
                           <RefreshCw size={12} />
                           Usklađeno s web stranicom
                         </span>
@@ -981,11 +983,11 @@ export function Admin() {
                           onChange={(event) => setQuery(event.target.value)}
                           placeholder="Naziv, brend, šifra ili barkod…"
                           aria-label="Pretraži produkte"
-                          className="w-full bg-transparent py-2.5 text-[11px] outline-none"
+                          className="w-full bg-transparent py-2.5 text-[13px] outline-none"
                         />
                       </div>
                       <select
-                        className="rounded-lg border border-border bg-surface bg-panel-gradient px-3 py-2.5 text-[11px] text-muted"
+                        className="rounded-lg border border-border bg-surface bg-panel-gradient px-3 py-2.5 text-[13px] text-muted"
                         value={filter}
                         aria-label="Filtriraj kategorije"
                         onChange={(event) => setFilter(event.target.value)}
@@ -999,7 +1001,7 @@ export function Admin() {
                         ))}
                       </select>
                       <select
-                        className="rounded-lg border border-border bg-surface bg-panel-gradient px-3 py-2.5 text-[11px] text-muted"
+                        className="rounded-lg border border-border bg-surface bg-panel-gradient px-3 py-2.5 text-[13px] text-muted"
                         value={sort}
                         aria-label="Sortiraj produkte"
                         onChange={(event) => setSort(event.target.value)}
@@ -1132,17 +1134,17 @@ export function Admin() {
                                     >
                                       {product.name}
                                     </button>
-                                    <p className="mt-1 text-[10px] text-muted">
+                                    <p className="mt-1 text-xs text-muted">
                                       {product.brand ||
                                         "Proizvođač nije unesen"}
                                     </p>
-                                    <p className="mt-1 break-all text-[10px] text-muted">
+                                    <p className="mt-1 break-all text-xs text-muted">
                                       Šifra: {product.sku || "—"} · Barkod:{" "}
                                       {product.barcode || "—"}
                                     </p>
                                     {effectiveReviewFlags(product).length >
                                       0 && (
-                                      <p className="mt-1 text-[10px] text-[#a46550]">
+                                      <p className="mt-1 text-xs text-[#a46550]">
                                         Za provjeru ·{" "}
                                         {effectiveReviewFlags(product).length}
                                       </p>
@@ -1151,14 +1153,14 @@ export function Admin() {
                                 </div>
                               </td>
                               <td className="px-4">
-                                <span className="rounded-md bg-brand-tint bg-panel-gradient px-2 py-1 text-[10px] text-muted">
+                                <span className="rounded-md bg-brand-tint bg-panel-gradient px-2 py-1 text-xs text-muted">
                                   {data.categories.find(
                                     (item) => item.id === product.category,
                                   )?.name || "Bez kategorije"}
                                 </span>
                               </td>
                               <td className="px-4">
-                                <p className="text-[11px] font-medium tabular-nums">
+                                <p className="text-[13px] font-medium tabular-nums">
                                   {currency(product.price)}
                                 </p>
                                 {product.oldPrice && (
@@ -1225,7 +1227,7 @@ export function Admin() {
                       />
                     </div>
                   </section>
-                  <div className="mt-6 flex items-center gap-2 text-[10px] text-muted">
+                  <div className="mt-6 flex items-center gap-2 text-xs text-muted">
                     <Image size={14} />
                     Slike, nazivi i cijene dolaze iz zajedničkog kataloga — bez
                     duplog unosa.
@@ -1274,7 +1276,7 @@ export function Admin() {
                             </div>
                           )}
                           <div className="p-5">
-                            <p className="mb-2 text-[10px] text-muted">
+                            <p className="mb-2 text-xs text-muted">
                               {"title" in item
                                 ? item.tag
                                 : `${data.products.filter((product) => product.category === item.id).length} produkata`}
@@ -1289,7 +1291,7 @@ export function Admin() {
                             </p>
                             <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
                               <StorefrontLink
-                                className="flex items-center gap-1 text-[10px] text-muted"
+                                className="flex items-center gap-1 text-xs text-muted"
                                 to={
                                   section === "kategorije"
                                     ? `/kategorije/${item.id}`
@@ -1348,7 +1350,7 @@ export function Admin() {
                   <div className="flex items-center gap-3 border-b border-border p-5">
                     <Inbox size={18} className="text-muted" />
                     <h2 className="text-sm font-medium">Dolazna pošta</h2>
-                    <span className="rounded-full bg-brand-tint bg-panel-gradient px-2 py-0.5 text-[10px] text-muted">
+                    <span className="rounded-full bg-brand-tint bg-panel-gradient px-2 py-0.5 text-xs text-muted">
                       0
                     </span>
                   </div>
@@ -1367,7 +1369,7 @@ export function Admin() {
                       Ovdje će se prikazivati pitanja za farmaceuta i poruke s
                       kontakt stranice.
                     </p>
-                    <p className="mt-5 rounded-lg bg-brand-tint bg-panel-gradient p-4 text-[11px] leading-6 text-muted">
+                    <p className="mt-5 rounded-lg bg-brand-tint bg-panel-gradient p-4 text-[13px] leading-6 text-muted">
                       Prijem i slanje poruka još nisu povezani s backendom. Nema
                       demonstracijskih poruka niti simuliranog slanja.
                     </p>

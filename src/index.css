@@ -4,6 +4,7 @@
 @import "./styles/dark.css";
 @import "./styles/gradients.css";
 @import "./styles/fields.css";
+@import "./styles/polish.css";
 
 @layer base {
   body { background-color: var(--color-background); background-image: var(--brand-page-gradient); color: var(--color-foreground); font-family: var(--font-sans); }
